@@ -2,7 +2,7 @@
 
 Website độc lập dành cho 10A1, 10A3 và 10A4. Trang chính chuyển tới `/giua-ki-1`; trang giáo viên là `/giua-ki-1/giao-vien`.
 
-- Chỉ dùng đề cương 60 TNKQ, 12 đúng–sai, 7 tự luận.
+- Chỉ dùng đề cương 70 TNKQ, 12 đúng–sai, 7 tự luận.
 - Mỗi đề 16 TNKQ, 3 đúng–sai, 2 tự luận; mặc định 45 phút, thang điểm 4–3–3.
 - Đúng 1/2/3/4 ý được 0,1/0,25/0,5/1 điểm; tự luận thầy chấm tối đa 1,5 điểm/câu.
 - Mỗi lớp có lịch, danh sách và mã phòng riêng. Học sinh chờ thầy bắt đầu mới nhận đề.

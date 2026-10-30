@@ -8,3 +8,9 @@
 .midterm input[type=radio],.midterm input[type=checkbox] { accent-color:#4338ca; width:18px; height:18px; }
 .midterm th,.midterm td { padding:12px; text-align:left; border-bottom:1px solid #e2e8f0; }
 .midterm th { font-size:12px; color:#475569; background:#f8fafc; }
+
+.midterm .mt-password-field { display:block; position:relative; margin-top:8px; }
+.midterm .mt-password-field .mt-input { margin-top:0; padding-right:86px; }
+.midterm .mt-password-toggle { position:absolute; top:4px; right:4px; bottom:4px; min-width:70px; display:inline-flex; align-items:center; justify-content:center; gap:5px; padding:0 8px; border:0; border-radius:8px; background:transparent; color:#4338ca; font-family:inherit; font-size:12px; font-weight:600; cursor:pointer; }
+.midterm .mt-password-toggle:hover { background:#eef2ff; }
+.midterm .mt-password-toggle:focus-visible { outline:2px solid #4f46e5; outline-offset:1px; }

@@ -99,6 +99,27 @@ export function createPaper(): Paper {
 export function publicPaper(p: Paper): PublicPaper {
   return { mc: p.mc.map(({ answer: _a, ...q }) => q), tf: p.tf.map(({ statements, ...q }) => ({ ...q, statements: statements.map(({ text }) => ({ text })) })), essays: p.essays.map(({ answer: _a, rubric: _r, ...q }) => q) };
 }
+export function replacePaper(state: MidtermState, a: Attempt, b: Record<string, unknown>) {
+  if(b.attemptId!==a.id)fail('Phiên học sinh đã thay đổi. Em tải lại trang.',409);
+  const room = findRoom(state, a.roomId), version = a.paperVersion ?? 1;
+  if (a.submittedAt !== null || room.status !== 'running' || !attemptDeadline(room,a) || Date.now() >= attemptDeadline(room,a)! || !a.paper) return;
+  if (typeof b.eventId !== 'string' || !/^[a-zA-Z0-9-]{16,80}$/.test(b.eventId) || !Number.isSafeInteger(b.paperVersion)) fail('Thông tin đổi đề không hợp lệ.');
+  if (b.eventId === a.lastTabEventId || (b.paperVersion as number) < version) return;
+  if (b.paperVersion !== version) fail('Phiên bản đề không hợp lệ.', 409);
+  if (!Number.isSafeInteger(b.revision) || (b.revision as number) < 0) fail('Bản nháp không hợp lệ.');
+  const incoming = validateAnswers(b.answers);
+  const signature = (p: Paper) => JSON.stringify([p.mc.map(q=>q.id).sort(),p.tf.map(q=>q.id).sort(),p.essays.map(q=>q.id).sort()]);
+  let next = createPaper();
+  for (let i=0; i<10 && signature(next)===signature(a.paper); i++) next=createPaper();
+  if (signature(next)===signature(a.paper)) fail('Chưa tạo được đề khác. Em thử lại.',503);
+  const {tokenHash: _token,...old}=a, at=Date.now();
+  const draft = {revision:b.revision,answers:incoming};
+  state.archiveWrites ??= [];
+  state.archiveWrites.push({key:`archive:paper:${a.id}:${version}`,payload:JSON.stringify({...old,id:`${a.id}:paper:${version}`,originalAttemptId:a.id,paperVersion:version,paperReplacedAt:at,archivedAt:at,clientDraft:draft,...((b.revision as number)>a.revision?{answers:incoming,revision:b.revision}: {})})});
+  a.paper=next; a.paperVersion=version+1; a.tabSwitchCount=(a.tabSwitchCount??0)+1; a.lastTabEventId=b.eventId; a.lastPaperChangeAt=at;
+  a.answers=emptyAnswers(); a.revision=0; a.savedAt=null; a.objectiveScore=null; a.essayScores=[null,null]; a.feedback='';
+  audit(state,a.roomId,`Đổi đề sau khi rời tab: ${a.studentId}, lần ${a.tabSwitchCount}`);
+}
 export function emptyAnswers(): ExamAnswers { return { mc: Array(16).fill(null), tf: Array.from({ length: 3 }, () => Array(4).fill(null)), essays: ["", ""] }; }
 export function validateAnswers(input: unknown): ExamAnswers {
   if (!input || typeof input !== "object") fail("Bài làm không hợp lệ.");
@@ -113,19 +134,23 @@ export function submit(a: Attempt, at = Date.now()) {
   if (a.submittedAt !== null || !a.paper) return;
   a.submittedAt = at; a.objectiveScore = objectiveScore(a.paper, a.answers);
 }
+export function attemptDeadline(room: Room, a: Attempt) {
+  if (!room.endsAt) return null;
+  return room.individualTiming && a.endsAt ? Math.min(room.endsAt,a.endsAt) : room.endsAt;
+}
 export function settle(state: MidtermState, now = Date.now()) {
   for (const room of state.rooms) {
-    if (room.status === "running" && room.endsAt && now >= room.endsAt) {
-      room.status = "closed";
-      for (const a of state.attempts.filter(a => a.roomId === room.id)) submit(a, room.endsAt);
-      audit(state, room.id, "Hết giờ: tự động nộp phần bài đã lưu.");
+    if(room.status!=='running')continue;
+    for(const a of state.attempts.filter(a=>a.roomId===room.id)){
+      const deadline=attemptDeadline(room,a);
+      if(a.submittedAt===null&&a.paper&&deadline&&now>=deadline){submit(a,deadline);audit(state,room.id,'Hết giờ: tự động nộp phần bài đã lưu: '+a.studentId);}
     }
+    if(room.endsAt&&now>=room.endsAt){room.status='closed';audit(state,room.id,'Đóng khung giờ kiểm tra.');}
   }
 }
 export function studentView(state: MidtermState, a: Attempt): StudentView {
   const room = findRoom(state, a.roomId);
-  if (Date.now() - a.lastSeen > 10000) a.lastSeen = Date.now();
-  return { now: Date.now(), room: { id: room.id, status: room.status, opensAt: room.opensAt, closesAt: room.closesAt, duration: room.duration, endsAt: room.endsAt }, attempt: { id: a.id, name: a.name, studentId: a.studentId, revision: a.revision, savedAt: a.savedAt, submittedAt: a.submittedAt, answers: a.answers, paper: room.status === "running" && a.submittedAt === null && a.paper ? publicPaper(a.paper) : null } };
+  return { now: Date.now(), room: { id: room.id, status: room.status, opensAt: room.opensAt, closesAt: room.closesAt, duration: room.duration, endsAt: room.endsAt, individualTiming:room.individualTiming }, attempt: { startedAt:a.startedAt, endsAt:attemptDeadline(room,a), id: a.id, name: a.name, studentId: a.studentId, paperVersion:a.paperVersion??1, tabSwitchCount:a.tabSwitchCount??0, revision: a.revision, savedAt: a.savedAt, submittedAt: a.submittedAt, answers: a.answers, paper: room.status === "running" && a.submittedAt === null && a.paper ? publicPaper(a.paper) : null, ...(a.submittedAt !== null && a.paper ? { objectiveResult: { ...scoreObjective(a.paper, a.answers), mcTotal: a.paper.mc.length } } : {}) } };
 }
 export function authenticateStudent(s: MidtermState, session: Record<string, unknown> | null): Attempt {
   if (!session || session.role !== "student" || typeof session.token !== "string") fail("Em cần vào lại phòng kiểm tra.", 401);
@@ -135,8 +160,10 @@ export function authenticateStudent(s: MidtermState, session: Record<string, unk
 }
 export function newAttempt(room: Room, studentId: string) {
   const student = room.roster.find(s => s.id === studentId) ?? fail("Mã học sinh chưa có trong danh sách lớp.", 403);
+  const startedAt=Date.now();
+  if(room.status==='running'&&room.individualTiming&&(!room.endsAt||startedAt+room.duration*60000>room.endsAt))fail('Khung giờ còn lại không đủ thời lượng làm bài. Em liên hệ thầy để được hướng dẫn.',403);
   const token = crypto.randomBytes(32).toString("hex");
-  const attempt: Attempt = { id: crypto.randomUUID(), roomId: room.id, studentId, name: student.name, tokenHash: digest(token), joinedAt: Date.now(), lastSeen: Date.now(), paper: room.status === "running" ? createPaper() : null, answers: emptyAnswers(), revision: 0, savedAt: null, submittedAt: null, objectiveScore: null, essayScores: [null, null], feedback: "" };
+  const attempt: Attempt = { ...(room.status==='running'&&room.individualTiming?{startedAt,endsAt:startedAt+room.duration*60000}:{}), id: crypto.randomUUID(), roomId: room.id, studentId, name: student.name, tokenHash: digest(token), joinedAt: Date.now(), lastSeen: Date.now(), paper: room.status === "running" ? createPaper() : null, answers: emptyAnswers(), revision: 0, savedAt: null, submittedAt: null, objectiveScore: null, essayScores: [null, null], feedback: "" };
   return { attempt, token };
 }
 export function resetSession(a: Attempt) { a.tokenHash = ""; }
