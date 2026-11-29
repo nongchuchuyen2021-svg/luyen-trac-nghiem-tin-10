@@ -1650,109 +1650,243 @@ function GradientChuyenSac() {
   );
 }
 
-// ── Bài 16: Ngôn ngữ máy và ngôn ngữ lập trình bậc cao ───────────────────────
+// ── Bài 16: Ngôn ngữ bậc cao, hợp ngữ và ngôn ngữ máy (Hình 16.1 SGK) ─────────
 function NgonNguMayVsBacCao() {
-  const bits =
-    "01001000 01100101 01101100 01101100 01101111 00100000 01010111 01101111 01110010 01101100 01100100";
-
   return (
-    <Frame viewBox="0 0 640 260">
-      <rect x="15" y="15" width="270" height="230" rx="16" fill={C.white} stroke={C.inkSoft} strokeWidth="2" />
-      <rect x="15" y="15" width="270" height="38" rx="16" fill={C.inkSoft} fillOpacity="0.15" />
-      <Lines x={150} y={39} lines={["⚙️ Ngôn ngữ máy"]} size={12.5} fill={C.ink} weight={700} />
+    <Frame viewBox="0 0 640 310">
+      {/* Hộp 1: Ngôn ngữ bậc cao */}
+      <rect x="16" y="18" width="236" height="274" rx="16" fill={C.white} stroke={C.mint} strokeWidth="2" />
+      <rect x="16" y="18" width="236" height="38" rx="16" fill={C.mint} fillOpacity="0.14" />
+      <Lines x={134} y={42} lines={["🐍 Ngôn ngữ bậc cao"]} size={13} fill={C.mintDeep} weight={700} />
 
-      <rect x="35" y="70" width="230" height="90" rx="8" fill={C.ink} />
-      <text x="150" y="105" fontSize="9" fill="#8CF29B" fontWeight={600} textAnchor="middle" fontFamily="monospace">
-        <tspan x="150" dy="0">{bits.slice(0, 36)}</tspan>
-        <tspan x="150" dy="16">{bits.slice(36, 72)}</tspan>
-        <tspan x="150" dy="16">{bits.slice(72)}</tspan>
+      <rect x="28" y="68" width="212" height="66" rx="8" fill={C.ink} />
+      <text x="42" y="96" fontSize="12.5" fill="#8CF29B" fontWeight={600} fontFamily="monospace">
+        print(&quot;Xin chào!&quot;)
       </text>
-      <Lines x={150} y={190} lines={["Dãy bit 0/1 — bộ xử lí (CPU)"]} size={10} fill={C.inkSoft} weight={600} />
-      <Lines x={150} y={206} lines={["thực hiện được trực tiếp"]} size={10} fill={C.inkSoft} weight={600} />
-      <Lines x={150} y={226} lines={["Con người rất khó viết, khó đọc"]} size={9.5} fill={C.inkSoft} weight={500} />
-
-      <path d="M292,130 L348,130" stroke={C.grapeDeep} strokeWidth="2.5" markerEnd="url(#arrow)" />
-      <Lines x={320} y={112} lines={["🔁 Trình dịch /"]} size={9.5} fill={C.grapeDeep} weight={700} />
-      <Lines x={320} y={150} lines={["Thông dịch"]} size={9.5} fill={C.grapeDeep} weight={700} />
-
-      <rect x="355" y="15" width="270" height="230" rx="16" fill={C.white} stroke={C.mint} strokeWidth="2" />
-      <rect x="355" y="15" width="270" height="38" rx="16" fill={C.mint} fillOpacity="0.12" />
-      <Lines x={490} y={39} lines={["🐍 Ngôn ngữ bậc cao (Python)"]} size={12.5} fill={C.mintDeep} weight={700} />
-
-      <rect x="375" y="70" width="230" height="90" rx="8" fill={C.ink} />
-      <text x="490" y="120" fontSize="13" fill="#8CF29B" fontWeight={600} textAnchor="middle" fontFamily="monospace">
-        print(&quot;Hello World&quot;)
+      <text x="42" y="118" fontSize="12.5" fill="#8CF29B" fontWeight={600} fontFamily="monospace">
+        print(3 + 7)
       </text>
-      <Lines x={490} y={190} lines={["Câu lệnh gần ngôn ngữ tự nhiên"]} size={10} fill={C.inkSoft} weight={600} />
-      <Lines x={490} y={206} lines={["Con người viết và đọc dễ dàng"]} size={10} fill={C.inkSoft} weight={600} />
-      <Lines x={490} y={226} lines={["Không phụ thuộc loại máy cụ thể"]} size={9.5} fill={C.inkSoft} weight={500} />
+
+      <Lines
+        x={134}
+        y={162}
+        lines={["Gần ngôn ngữ tự nhiên,", "dễ viết, dễ đọc, dễ hiểu."]}
+        size={12}
+        fill={C.ink}
+        weight={500}
+        gap={18}
+      />
+      <rect x="36" y="216" width="196" height="58" rx="10" fill={C.mint} fillOpacity="0.1" stroke={C.mint} strokeWidth="1" />
+      <Lines
+        x={134}
+        y={240}
+        lines={["Ví dụ: Python, C/C++,", "Java..."]}
+        size={12}
+        fill={C.mintDeep}
+        weight={600}
+        gap={17}
+      />
+
+      {/* Mũi tên chỉ đúng chiều: Bậc cao -> Ngôn ngữ máy */}
+      <path d="M258,98 L380,98" stroke={C.grapeDeep} strokeWidth="2.5" markerEnd="url(#arrow)" />
+      <Lines x={320} y={80} lines={["Chương trình dịch"]} size={12} fill={C.grapeDeep} weight={700} />
+
+      {/* Hộp so sánh ở giữa: Hợp ngữ */}
+      <rect x="262" y="142" width="116" height="150" rx="14" fill={C.white} stroke={C.sun} strokeWidth="2" />
+      <rect x="262" y="142" width="116" height="32" rx="14" fill={C.sun} fillOpacity="0.16" />
+      <Lines x={320} y={163} lines={["🧩 Hợp ngữ"]} size={12.5} fill={C.sunDeep} weight={700} />
+
+      <rect x="272" y="184" width="96" height="46" rx="8" fill={C.ink} />
+      <text x="320" y="203" fontSize="12" fill="#FDE68A" fontFamily="monospace" textAnchor="middle">
+        LDA A
+      </text>
+      <text x="320" y="221" fontSize="12" fill="#FDE68A" fontFamily="monospace" textAnchor="middle">
+        STA A
+      </text>
+
+      <Lines
+        x={320}
+        y={252}
+        lines={["Viết tắt T.Anh,", "vẫn khó viết"]}
+        size={12}
+        fill={C.inkSoft}
+        weight={500}
+        gap={16}
+      />
+
+      {/* Hộp 2: Ngôn ngữ máy */}
+      <rect x="388" y="18" width="236" height="274" rx="16" fill={C.white} stroke={C.inkSoft} strokeWidth="2" />
+      <rect x="388" y="18" width="236" height="38" rx="16" fill={C.inkSoft} fillOpacity="0.15" />
+      <Lines x={506} y={42} lines={["⚙️ Ngôn ngữ máy"]} size={13} fill={C.ink} weight={700} />
+
+      <rect x="400" y="68" width="212" height="66" rx="8" fill={C.ink} />
+      <text x="506" y="96" fontSize="12" fill="#8CF29B" fontWeight={600} textAnchor="middle" fontFamily="monospace">
+        01101101 01101001
+      </text>
+      <text x="506" y="118" fontSize="12" fill="#8CF29B" fontWeight={600} textAnchor="middle" fontFamily="monospace">
+        11100001 10111010
+      </text>
+
+      <Lines
+        x={506}
+        y={162}
+        lines={["Dạng mã nhị phân (0/1),", "CPU thực hiện trực tiếp."]}
+        size={12}
+        fill={C.ink}
+        weight={500}
+        gap={18}
+      />
+      <rect x="408" y="216" width="196" height="58" rx="10" fill={C.inkSoft} fillOpacity="0.08" stroke={C.inkSoft} strokeWidth="1" />
+      <Lines
+        x={506}
+        y={240}
+        lines={["Không thuận tiện khi", "viết hoặc đọc hiểu"]}
+        size={12}
+        fill={C.inkSoft}
+        weight={600}
+        gap={17}
+      />
     </Frame>
   );
 }
 
-// ── Bài 16: Ba môi trường lập trình Python phổ biến ──────────────────────────
+// ── Bài 16: Hai chế độ của môi trường lập trình Python (Hình 16.2 & 16.3 SGK) ─
 function MoiTruongPython() {
-  const envs = [
-    { name: "IDLE", color: C.grape, deep: C.grapeDeep, x: 20, desc: ["Đi kèm sẵn khi cài Python.", "Vừa gõ tương tác vừa soạn tệp."], who: "Bắt đầu học, thử lệnh nhanh" },
-    { name: "Thonny", color: C.mint, deep: C.mintDeep, x: 225, desc: ["Giao diện đơn giản, có khung", "biến số trực quan khi debug."], who: "Học sinh mới làm quen" },
-    { name: "PyCharm / VS Code", color: C.bubble, deep: C.bubbleDeep, x: 430, desc: ["Nhiều tiện ích mạnh: gợi ý code,", "quản lí dự án nhiều tệp."], who: "Dự án lớn, chuyên nghiệp" },
-  ];
-
   return (
-    <Frame viewBox="0 0 640 300">
-      {envs.map((e, i) => (
-        <g key={i}>
-          <rect x={e.x} y="15" width="190" height="205" rx="14" fill={C.white} stroke={e.color} strokeWidth="2" />
-          <rect x={e.x} y="15" width="190" height="38" rx="14" fill={e.color} fillOpacity="0.12" />
-          <Lines x={e.x + 95} y={39} lines={[e.name]} size={12} fill={e.deep} weight={700} />
+    <Frame viewBox="0 0 640 310">
+      {/* Cột trái: Chế độ gõ lệnh trực tiếp */}
+      <rect x="14" y="16" width="298" height="278" rx="16" fill={C.white} stroke={C.grape} strokeWidth="2" />
+      <rect x="14" y="16" width="298" height="38" rx="16" fill={C.grape} fillOpacity="0.12" />
+      <Lines x={163} y={40} lines={["⚡ Chế độ gõ lệnh trực tiếp"]} size={13} fill={C.grapeDeep} weight={700} />
 
-          <Lines x={e.x + 14} y={72} lines={e.desc} size={10} fill={C.inkSoft} weight={500} anchor="start" gap={16} />
-
-          <rect x={e.x + 10} y="150" width="170" height="55" rx="8" fill={C.line} fillOpacity="0.3" />
-          <Lines x={e.x + 20} y={169} lines={["👤 Phù hợp:"]} size={9.5} fill={e.deep} weight={700} anchor="start" />
-          <Lines x={e.x + 20} y={186} lines={[e.who]} size={9.5} fill={C.ink} weight={500} anchor="start" gap={13} />
-        </g>
-      ))}
-
-      <rect x="120" y="235" width="400" height="50" rx="10" fill={C.ink} />
-      <text x="140" y="266" fontSize="13" fill="#8CF29B" fontFamily="monospace" textAnchor="start">
-        &gt;&gt;&gt; chương_trình.py
+      <rect x="26" y="66" width="274" height="126" rx="10" fill={C.ink} />
+      <text x="38" y="92" fontSize="12.5" fill="#8CF29B" fontFamily="monospace">
+        &gt;&gt;&gt; 3 + 7
       </text>
-      <Lines x={320} y={297} lines={["Dấu nhắc >>> chạy lệnh ngay; chương trình dài lưu trong tệp .py"]} size={10} fill={C.inkSoft} weight={500} />
+      <text x="38" y="114" fontSize="12.5" fill="#FFFFFF" fontFamily="monospace">
+        10
+      </text>
+      <text x="38" y="142" fontSize="12.5" fill="#8CF29B" fontFamily="monospace">
+        &gt;&gt;&gt; print(&quot;Xin chào&quot;)
+      </text>
+      <text x="38" y="164" fontSize="12.5" fill="#FFFFFF" fontFamily="monospace">
+        Xin chào
+      </text>
+
+      <Lines
+        x={163}
+        y={216}
+        lines={[
+          "Gõ lệnh sau dấu nhắc >>> rồi",
+          "nhấn Enter để chạy ngay.",
+          "Dùng tính toán, kiểm tra nhanh.",
+        ]}
+        size={12}
+        fill={C.inkSoft}
+        weight={500}
+        gap={19}
+      />
+
+      {/* Cột phải: Chế độ soạn thảo */}
+      <rect x="328" y="16" width="298" height="278" rx="16" fill={C.white} stroke={C.mint} strokeWidth="2" />
+      <rect x="328" y="16" width="298" height="38" rx="16" fill={C.mint} fillOpacity="0.14" />
+      <Lines x={477} y={40} lines={["📝 Chế độ soạn thảo"]} size={13} fill={C.mintDeep} weight={700} />
+
+      <rect x="340" y="66" width="274" height="126" rx="10" fill={C.ink} />
+      <rect x="340" y="66" width="274" height="24" rx="10" fill="#2D3552" />
+      <text x="352" y="83" fontSize="12" fill="#E2E8F0" fontFamily="monospace">
+        Bai1.py (File/New File)
+      </text>
+      <text x="352" y="114" fontSize="12" fill="#94A3B8" fontFamily="monospace">
+        # Chương trình đầu tiên
+      </text>
+      <text x="352" y="138" fontSize="12.5" fill="#8CF29B" fontFamily="monospace">
+        print(&quot;Xin chào!&quot;)
+      </text>
+      <text x="352" y="162" fontSize="12.5" fill="#8CF29B" fontFamily="monospace">
+        print(5 + 2*7)
+      </text>
+
+      <Lines
+        x={477}
+        y={216}
+        lines={[
+          "Không có >>>, viết nhiều dòng.",
+          "Lưu tệp .py (Ctrl+S), chọn Run",
+          "hoặc nhấn F5 để thực hiện.",
+        ]}
+        size={12}
+        fill={C.inkSoft}
+        weight={500}
+        gap={19}
+      />
     </Frame>
   );
 }
 
-// ── Bài 16: print() với xâu kí tự và biểu thức số học ───────────────────────
+// ── Bài 16: print() với xâu kí tự, biểu thức và nhiều giá trị ────────────────
 function PrintVaBieuThuc() {
   const cases = [
-    { code: 'print("5 + 3")', out: "5 + 3", note: "Xâu kí tự — in nguyên văn", x: 15, color: C.bubble, deep: C.bubbleDeep },
-    { code: "print(5 + 3)", out: "8", note: "Biểu thức số học — tính rồi in", x: 225, color: C.mint, deep: C.mintDeep },
-    { code: "print(10 / 4)", out: "2.5", note: "Phép / luôn trả số thực", x: 435, color: C.grape, deep: C.grapeDeep },
+    {
+      title: "Trong cặp dấu nháy",
+      code: 'print("3 + 7")',
+      out: "3 + 7",
+      note: ["Xâu kí tự —", "in ra nguyên văn"],
+      x: 16,
+      color: C.bubble,
+      deep: C.bubbleDeep,
+    },
+    {
+      title: "Không có dấu nháy",
+      code: "print(3 + 7)",
+      out: "10",
+      note: ["Biểu thức số học —", "tính rồi in kết quả"],
+      x: 224,
+      color: C.mint,
+      deep: C.mintDeep,
+    },
+    {
+      title: "Nhiều giá trị",
+      code: 'print("3+7=", 3+7)',
+      out: "3+7= 10",
+      note: ["In trên một dòng,", "cách bởi dấu cách"],
+      x: 432,
+      color: C.grape,
+      deep: C.grapeDeep,
+    },
   ];
 
   return (
-    <Frame viewBox="0 0 640 260">
+    <Frame viewBox="0 0 640 305">
       {cases.map((c, i) => (
         <g key={i}>
-          <rect x={c.x} y="15" width="190" height="225" rx="14" fill={C.white} stroke={c.color} strokeWidth="2" />
-          <rect x={c.x} y="15" width="190" height="34" rx="14" fill={c.color} fillOpacity="0.12" />
-          <Lines x={c.x + 95} y={37} lines={["Lệnh gõ vào"]} size={10.5} fill={c.deep} weight={700} />
+          <rect x={c.x} y="14" width="192" height="220" rx="14" fill={C.white} stroke={c.color} strokeWidth="2" />
+          <rect x={c.x} y="14" width="192" height="34" rx="14" fill={c.color} fillOpacity="0.12" />
+          <Lines x={c.x + 96} y={36} lines={[c.title]} size={12.5} fill={c.deep} weight={700} />
 
-          <rect x={c.x + 14} y="58" width="162" height="34" rx="6" fill={C.ink} />
-          <text x={c.x + 95} y="80" fontSize="10.5" fill="#8CF29B" fontFamily="monospace" textAnchor="middle">
+          <rect x={c.x + 12} y="56" width="168" height="36" rx="7" fill={C.ink} />
+          <text x={c.x + 96} y="79" fontSize="12" fill="#8CF29B" fontFamily="monospace" textAnchor="middle">
             {c.code}
           </text>
 
-          <path d={`M${c.x + 95},100 L${c.x + 95},122`} stroke={c.deep} strokeWidth="2" markerEnd="url(#arrow)" />
+          <path d={`M${c.x + 96},96 L${c.x + 96},120`} stroke={c.deep} strokeWidth="2" markerEnd="url(#arrow)" />
 
-          <Lines x={c.x + 95} y={140} lines={["Kết quả hiển thị"]} size={10.5} fill={c.deep} weight={700} />
-          <rect x={c.x + 30} y="150" width="130" height="40" rx="8" fill={c.color} fillOpacity="0.15" stroke={c.color} strokeWidth="1.5" />
-          <Lines x={c.x + 95} y={175} lines={[c.out]} size={15} fill={c.deep} weight={700} />
+          <rect x={c.x + 18} y="126" width="156" height="42" rx="8" fill={c.color} fillOpacity="0.15" stroke={c.color} strokeWidth="1.5" />
+          <Lines x={c.x + 96} y={153} lines={[c.out]} size={15} fill={c.deep} weight={700} />
 
-          <Lines x={c.x + 95} y={212} lines={[c.note]} size={9.5} fill={C.inkSoft} weight={500} />
+          <Lines x={c.x + 96} y={193} lines={c.note} size={12} fill={C.inkSoft} weight={500} gap={17} />
         </g>
       ))}
+
+      <rect x="16" y="248" width="608" height="44" rx="10" fill={C.sun} fillOpacity="0.14" stroke={C.sunDeep} strokeWidth="1.5" />
+      <Lines
+        x={320}
+        y={275}
+        lines={["Phép chia / luôn cho số thực (5/2 → 2.5); chia lấy nguyên dùng // (7//2 → 3)"]}
+        size={12.5}
+        fill={C.sunDeep}
+        weight={700}
+      />
     </Frame>
   );
 }
