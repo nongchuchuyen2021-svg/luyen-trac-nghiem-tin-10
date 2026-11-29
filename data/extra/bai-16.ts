@@ -1,86 +1,117 @@
 import type { LessonExtra } from "@/lib/types";
 
-// Bài 16. Ngôn ngữ lập trình bậc cao và Python
+// Bài 16. Ngôn ngữ lập trình bậc cao và Python (SGK trang 86–90)
 const extra: LessonExtra = {
   tf: [
     {
       id: "b16-tf1",
       context:
-        "Buổi đầu học lập trình, cô giáo chiếu hai đoạn \"văn bản\" lên bảng. Bên trái là một dãy dài toàn số 0 và 1 khó hiểu. Bên phải là dòng lệnh print(\"Xin chào lớp 10A!\") mà cả lớp đọc phát hiểu ngay. Cô nói: \"Cả hai đều ra lệnh cho máy tính in một câu chào. Nhưng một bên là tiếng nói của máy, một bên là ngôn ngữ được thiết kế cho con người viết.\"",
+        "Đầu tiết Tin học, cô giáo chiếu ba đoạn chương trình cùng thực hiện một công việc trên bảng: đoạn thứ nhất chỉ toàn các dãy bit 0 và 1; đoạn thứ hai dùng các từ viết tắt tiếng Anh như LDA, STA; đoạn thứ ba viết bằng Python với dòng lệnh gần với ngôn ngữ tự nhiên như input() và print(). Cô hỏi cả lớp xem đoạn nào dễ đọc hiểu nhất.",
       statements: [
         {
-          text: "Dãy 0 và 1 bên trái là chương trình viết bằng ngôn ngữ máy.",
+          text: "Đoạn thứ nhất gồm các dãy bit 0 và 1 được viết bằng ngôn ngữ máy.",
           answer: true,
-          explain: "Ngôn ngữ máy là các lệnh nhị phân mà CPU thực hiện trực tiếp.",
+          explain: "Ngôn ngữ máy biểu diễn các lệnh dưới dạng mã nhị phân (0 và 1) mà máy tính thực hiện trực tiếp.",
         },
         {
-          text: "Dòng lệnh print bên phải thuộc ngôn ngữ lập trình bậc cao, gần với ngôn ngữ tự nhiên.",
+          text: "Đoạn thứ hai sử dụng các từ viết tắt tiếng Anh thuộc loại hợp ngữ.",
           answer: true,
-          explain: "Python là ngôn ngữ bậc cao — người đọc hiểu được ngay ý nghĩa câu lệnh.",
+          explain: "Theo SGK trang 86, hợp ngữ dùng một số từ viết tắt (thường là tiếng Anh) nên vẫn không thuận tiện khi viết hoặc hiểu chương trình.",
         },
         {
-          text: "Máy tính thực hiện trực tiếp được dòng lệnh Python mà không cần bước chuyển đổi nào.",
+          text: "Đoạn chương trình Python có thể chạy trực tiếp trên bộ xử lí mà không cần chương trình dịch.",
           answer: false,
-          explain: "CPU chỉ hiểu ngôn ngữ máy — lệnh Python phải qua môi trường thông dịch chuyển đổi rồi mới thực hiện.",
+          explain: "Máy tính chỉ thực hiện được ngôn ngữ máy; chương trình viết bằng ngôn ngữ bậc cao như Python cần được chuyển sang ngôn ngữ máy nhờ chương trình dịch.",
         },
         {
-          text: "Chương trình bậc cao có ưu điểm là dễ viết, dễ đọc, dễ sửa hơn ngôn ngữ máy.",
+          text: "Ngôn ngữ lập trình bậc cao có câu lệnh gần ngôn ngữ tự nhiên nên giúp việc đọc, hiểu chương trình dễ dàng hơn.",
           answer: true,
-          explain: "Đó chính là lí do ngôn ngữ bậc cao ra đời và phổ biến.",
+          explain: "Đó là ưu điểm cốt lõi của ngôn ngữ lập trình bậc cao so với ngôn ngữ máy và hợp ngữ.",
         },
       ],
     },
     {
       id: "b16-tf2",
       context:
-        "Bạn Sảng mở môi trường lập trình Python lần đầu tiên, thấy cửa sổ có dấu nhắc >>> nhấp nháy. Sảng gõ thử 3 + 5 rồi nhấn Enter — màn hình hiện ngay 8. Gõ tiếp print(\"toi yeu tin hoc\") — máy in đúng câu đó. Thích thú, Sảng gõ luôn một bài thơ vào sau dấu nhắc thì máy báo SyntaxError đỏ lòm. Sảng gãi đầu: \"Hoá ra không phải gõ gì máy cũng chịu!\"",
+        "Trong giờ thực hành đầu tiên làm quen với phần mềm Python (IDLE), bạn Sảng thấy cửa sổ hiện dòng chữ thông báo phiên bản cùng dấu nhắc >>>. Sảng gõ thử 3 + 7 rồi nhấn Enter thì màn hình trả về 10 ngay lập tức. Sau đó, để viết và lưu lại chương trình Bai1.py gồm nhiều dòng lệnh theo yêu cầu của cô giáo, Sảng vào bảng chọn File/New File để mở một cửa sổ trắng mới.",
       statements: [
         {
-          text: "Cửa sổ có dấu nhắc >>> là chế độ gõ lệnh tương tác của Python, thực hiện ngay từng lệnh.",
+          text: "Cửa sổ có dấu nhắc >>> là chế độ gõ lệnh trực tiếp, thường dùng để tính toán và kiểm tra nhanh các lệnh.",
           answer: true,
-          explain: "Chế độ tương tác nhận một lệnh, chạy và trả kết quả ngay — tiện thử nghiệm.",
+          explain: "Chế độ gõ lệnh trực tiếp nhận lệnh sau dấu nhắc >>> và thực hiện ngay khi nhấn phím Enter.",
         },
         {
-          text: "Máy tính trả lời 8 vì Python tính giá trị biểu thức 3 + 5 rồi hiển thị kết quả.",
-          answer: true,
-          explain: "Ở chế độ tương tác, gõ biểu thức là được trả về giá trị của nó.",
-        },
-        {
-          text: "Bài thơ bị báo SyntaxError vì không tuân theo quy tắc cú pháp của ngôn ngữ Python.",
-          answer: true,
-          explain: "Câu lệnh phải đúng ngữ pháp của ngôn ngữ — văn thơ tự do không phải câu lệnh hợp lệ.",
-        },
-        {
-          text: "Muốn viết chương trình dài nhiều lệnh để dùng lại, cách phù hợp vẫn là gõ từng dòng ở dấu nhắc >>>.",
+          text: "Dấu nhắc >>> cũng chính là con trỏ soạn thảo của cửa sổ soạn thảo chương trình Python.",
           answer: false,
-          explain: "Chương trình dài nên soạn trong tệp .py rồi chạy — chế độ tương tác chỉ hợp thử lệnh ngắn.",
+          explain: "Dấu nhắc >>> chỉ có ở chế độ gõ lệnh trực tiếp; trong cửa sổ soạn thảo chương trình (File/New File) không có dấu nhắc >>>.",
+        },
+        {
+          text: "Khi viết xong chương trình nhiều dòng ở cửa sổ soạn thảo, cần lưu tệp có đuôi .py (Ctrl + S) rồi chọn Run/Run Module (F5) để chạy.",
+          answer: true,
+          explain: "Đây là quy trình chuẩn trong mục Thực hành SGK trang 89–90 để lưu và thực hiện tệp chương trình Python.",
+        },
+        {
+          text: "Nếu Sảng gõ thử biểu thức sai cú pháp như 3 + * 5 sau dấu nhắc >>>, Python sẽ tự động sửa lại thành phép cộng rồi tính tiếp.",
+          answer: false,
+          explain: "Python kiểm tra cú pháp câu lệnh; biểu thức sai quy tắc như 3 + * 5 sẽ bị báo lỗi (SyntaxError).",
         },
       ],
     },
     {
       id: "b16-tf3",
       context:
-        "Trong buổi sinh hoạt hướng nghiệp, anh cựu học sinh của trường — giờ là kĩ sư phần mềm — kể: \"Hồi lớp 10 anh bắt đầu với Python như các em. Giờ anh vẫn dùng Python hằng ngày để phân tích dữ liệu và làm AI. Cái hay của nó là lệnh ngắn gọn, thư viện thì mênh mông, cộng đồng hỗ trợ khắp thế giới. Nhưng nhớ này: học ngôn ngữ nào không quan trọng bằng học cách TƯ DUY giải quyết vấn đề.\"",
+        "Bạn An viết một tệp chương trình nhỏ tên Bai1.py trong chế độ soạn thảo để thử các lệnh đầu tiên của Python như đoạn mã bên dưới rồi nhấn F5 để chạy.",
+      code: `# Chương trình đầu tiên của An
+print("Tổng của 3 và 7 là:", 3 + 7)
+print("Thương 5 / 2 =", 5 / 2)
+print("Chia nguyên 7 // 2 =", 7 // 2)`,
       statements: [
         {
-          text: "Python được ứng dụng trong nhiều lĩnh vực hiện đại như phân tích dữ liệu và trí tuệ nhân tạo.",
-          answer: true,
-          explain: "Python là ngôn ngữ hàng đầu trong khoa học dữ liệu và AI nhờ hệ thư viện phong phú.",
-        },
-        {
-          text: "Cú pháp đơn giản, gần ngôn ngữ tự nhiên là một lí do Python phù hợp cho người mới học.",
-          answer: true,
-          explain: "Code Python ngắn gọn, dễ đọc — giảm rào cản khi bắt đầu học lập trình.",
-        },
-        {
-          text: "Python là ngôn ngữ lập trình duy nhất đang được sử dụng trong ngành phần mềm hiện nay.",
+          text: "Khi chạy chương trình trên, dòng chữ # Chương trình đầu tiên của An cũng được in ra màn hình ở dòng đầu tiên.",
           answer: false,
-          explain: "Còn rất nhiều ngôn ngữ khác (C++, Java, JavaScript...) — mỗi ngôn ngữ mạnh ở lĩnh vực riêng.",
+          explain: "Kí hiệu # đánh dấu đầu dòng chú thích lệnh của Python; trình dịch bỏ qua dòng chú thích này khi chạy.",
         },
         {
-          text: "Theo lời khuyên của anh kĩ sư, tư duy giải quyết vấn đề quan trọng hơn việc thuộc lòng một ngôn ngữ cụ thể.",
+          text: "Lệnh print() đầu tiên in ra nhiều giá trị trên cùng một dòng, cách nhau bởi dấu cách: Tổng của 3 và 7 là: 10.",
           answer: true,
-          explain: "Ngôn ngữ có thể đổi, tư duy thuật toán theo ta suốt sự nghiệp.",
+          explain: "Lệnh print(v1, v2, ..., vn) mặc định in các giá trị trên một dòng, giữa các dữ liệu có một dấu cách.",
+        },
+        {
+          text: "Kết quả của biểu thức 5 / 2 là 2.5 thuộc kiểu số thực, còn 7 // 2 cho phần nguyên là 3 thuộc kiểu số nguyên.",
+          answer: true,
+          explain: "Python phân biệt số thực và số nguyên: phép / cho kết quả số thực (2.5), còn phép // chia lấy phần nguyên (3).",
+        },
+        {
+          text: "Khi nhập giá trị số hoặc xâu kí tự (đặt trong cặp dấu nháy) ở dòng lệnh, Python có khả năng tự nhận biết kiểu dữ liệu.",
+          answer: true,
+          explain: "Ví dụ nhập 5 là số nguyên, 2.6 là số thực và \"học sinh lớp 10\" là xâu kí tự — Python tự nhận biết kiểu dữ liệu.",
+        },
+      ],
+    },
+    {
+      id: "b16-tf4",
+      context:
+        "Trong buổi sinh hoạt hướng nghiệp ở trường, một cựu học sinh nay là kĩ sư phần mềm chia sẻ: \"Từ năm lớp 10 anh đã học lập trình bằng Python. Ngôn ngữ này ra đời từ năm 1991 do Guido van Rossum tạo ra, cú pháp rất gọn gàng, chạy trên nhiều hệ điều hành và có mã nguồn mở nên phát triển cực nhanh. Ngày nay Python còn rất mạnh trong phân tích dữ liệu, trí tuệ nhân tạo và kĩ thuật robot.\"",
+      statements: [
+        {
+          text: "Python là ngôn ngữ lập trình bậc cao do Guido van Rossum (người Hà Lan) tạo ra và ra mắt lần đầu năm 1991.",
+          answer: true,
+          explain: "Thông tin này khớp đúng phần giới thiệu về Python ở SGK trang 87.",
+        },
+        {
+          text: "Python có mã nguồn mở, không phụ thuộc vào hệ điều hành và phổ biến trong nghiên cứu, giáo dục.",
+          answer: true,
+          explain: "Python chạy trên nhiều loại máy tính, điện thoại thông minh, robot giáo dục và thu hút nhiều nhà khoa học cùng phát triển.",
+        },
+        {
+          text: "Các chương trình viết bằng Python chỉ chạy được trên máy tính để bàn, không điều khiển được robot giáo dục.",
+          answer: false,
+          explain: "Theo SGK trang 87, Python chạy trên nhiều loại máy tính, điện thoại thông minh và cả robot giáo dục.",
+        },
+        {
+          text: "Ngoài Python, hiện nay còn có hàng chục ngôn ngữ lập trình bậc cao khác thông dụng như Java, C/C++.",
+          answer: true,
+          explain: "SGK trang 86 nêu rõ có hàng chục ngôn ngữ lập trình bậc cao khác nhau, trong đó Java, C/C++, Python... rất thông dụng.",
         },
       ],
     },
@@ -88,15 +119,15 @@ const extra: LessonExtra = {
   essay: [
     {
       id: "b16-es1",
-      q: "Phân biệt ngôn ngữ máy và ngôn ngữ lập trình bậc cao. Vì sao chương trình viết bằng ngôn ngữ bậc cao cần được dịch trước khi máy tính thực hiện?",
+      q: "Phân biệt ngôn ngữ máy, hợp ngữ và ngôn ngữ lập trình bậc cao. Nêu tên và công dụng của hai chế độ làm việc trong môi trường lập trình Python.",
       answer:
-        "- Ngôn ngữ máy: các lệnh dạng dãy bit 0/1, gắn với từng loại CPU, máy thực hiện trực tiếp nhưng con người rất khó viết và đọc.\n- Ngôn ngữ bậc cao (Python, C++, Java...): câu lệnh gần ngôn ngữ tự nhiên và kí hiệu toán học, không phụ thuộc loại máy cụ thể, dễ viết — dễ đọc — dễ bảo trì.\n- Cần dịch vì CPU chỉ hiểu ngôn ngữ máy: chương trình dịch (compiler) chuyển cả chương trình một lần, hoặc chương trình thông dịch (interpreter) dịch và thực hiện từng câu lệnh. Python dùng cơ chế thông dịch.",
+        "- Phân biệt ba loại ngôn ngữ lập trình:\n  + Ngôn ngữ máy: viết dưới dạng mã nhị phân (0 và 1), máy tính thực hiện trực tiếp nhưng rất khó viết và khó hiểu.\n  + Hợp ngữ: dùng một số từ viết tắt (thường là tiếng Anh) thay cho mã nhị phân, vẫn không thuận tiện khi viết hoặc đọc hiểu.\n  + Ngôn ngữ lập trình bậc cao (Java, C/C++, Python...): câu lệnh gần ngôn ngữ tự nhiên nên dễ viết, dễ đọc hiểu; cần chương trình dịch chuyển sang ngôn ngữ máy để máy tính thực hiện.\n- Hai chế độ của môi trường lập trình Python:\n  + Chế độ gõ lệnh trực tiếp (có dấu nhắc >>>): gõ từng lệnh và nhấn Enter để chạy ngay, dùng tính toán và kiểm tra nhanh.\n  + Chế độ soạn thảo (mở bằng File/New File): viết chương trình có nhiều dòng lệnh, lưu tệp .py rồi chạy toàn bộ chương trình.",
     },
     {
       id: "b16-es2",
-      q: "Nêu những đặc điểm khiến Python phù hợp với người mới học lập trình. Viết một chương trình Python đầu tiên gồm 2 lệnh: in lời chào có tên em và in kết quả của phép tính 2026 − 2010.",
+      q: "Trình bày các bước tạo, lưu, chạy và kết thúc phiên làm việc với một tệp chương trình Python đầu tiên trong IDLE. Viết ví dụ chương trình có sử dụng dòng chú thích (#) và lệnh print() nhiều giá trị để in ra dòng chữ: \"Bạn Hoa năm nay 16 tuổi.\" (tính 16 từ phép tính 2026 - 2010).",
       answer:
-        '- Đặc điểm: cú pháp ngắn gọn, dễ đọc gần ngôn ngữ tự nhiên; không cần khai báo kiểu phức tạp; có chế độ tương tác thử lệnh ngay; miễn phí, chạy trên mọi hệ điều hành; thư viện phong phú và cộng đồng lớn; dùng thực tế trong nhiều lĩnh vực (AI, dữ liệu, web).\n- Chương trình ví dụ:\nprint("Xin chào! Mình là Hoa, học sinh lớp 10A1")\nprint(2026 - 2010)\nKết quả: dòng chào và số 16.',
+        "- Các bước thực hiện trong IDLE:\n  1. Khởi động phần mềm Python (IDLE).\n  2. Chọn File/New File để mở cửa sổ chế độ soạn thảo.\n  3. Nhập nội dung chương trình (mỗi lệnh trên một dòng).\n  4. Chọn File/Save hoặc nhấn Ctrl + S để lưu tệp (đuôi .py).\n  5. Chọn Run/Run Module hoặc nhấn phím F5 để chạy chương trình.\n  6. Kết thúc phiên làm việc bằng cách nháy nút X đóng cửa sổ hoặc gõ lệnh quit() hay exit() rồi nhấn Enter.\n- Chương trình ví dụ:\n# Chương trình giới thiệu tuổi\nprint(\"Bạn Hoa năm nay\", 2026 - 2010, \"tuổi.\")\nKết quả in ra màn hình: Bạn Hoa năm nay 16 tuổi.",
     },
   ],
 };
