@@ -1891,137 +1891,194 @@ function PrintVaBieuThuc() {
   );
 }
 
-// ── Bài 17: Biến thay đổi giá trị theo lệnh gán — không phải phương trình ────
+// ── Bài 17: Biến thay đổi giá trị, gán đồng thời và sao chép độc lập ──────────
 function BienVaGan() {
   const steps = [
-    { label: "Trước", val: "0", x: 20 },
-    { label: "Sau tong = tong + 5200", val: "5200", x: 235 },
-    { label: "Sau tong = tong + 6800", val: "12000", x: 450 },
+    { label: ["Ban đầu", "tong = 0"], val: "0", x: 16 },
+    { label: ["Sau tong =", "tong + 5200"], val: "5200", x: 232 },
+    { label: ["Sau tong =", "tong + 6800"], val: "12000", x: 448 },
   ];
 
   return (
     <Frame viewBox="0 0 640 320">
-      <Lines x={320} y={30} lines={["📦 Biến \"tong\" đổi giá trị qua từng lệnh gán"]} size={13} fill={C.grapeDeep} weight={700} />
+      <Lines x={320} y={28} lines={["📦 Biến \"tong\" đổi giá trị qua từng lệnh gán"]} size={13} fill={C.grapeDeep} weight={700} />
 
       {steps.map((s, i) => (
         <g key={i}>
-          <rect x={s.x} y="55" width="170" height="95" rx="12" fill={C.white} stroke={C.grape} strokeWidth="2" />
-          <rect x={s.x} y="55" width="170" height="28" rx="12" fill={C.grape} fillOpacity="0.12" />
-          <Lines x={s.x + 85} y={73} lines={["tong"]} size={11} fill={C.grapeDeep} weight={700} />
-          <Lines x={s.x + 85} y={115} lines={[s.val]} size={22} fill={C.ink} weight={700} />
-          <Lines x={s.x + 85} y={168} lines={[s.label]} size={9.5} fill={C.inkSoft} weight={600} />
-          {i < 2 && <path d={`M${s.x + 175},100 L${s.x + 210},100`} stroke={C.grapeDeep} strokeWidth="2.5" markerEnd="url(#arrow)" />}
+          <rect x={s.x} y="48" width="176" height="90" rx="12" fill={C.white} stroke={C.grape} strokeWidth="2" />
+          <rect x={s.x} y="48" width="176" height="28" rx="12" fill={C.grape} fillOpacity="0.12" />
+          <Lines x={s.x + 88} y={67} lines={["tong"]} size={12.5} fill={C.grapeDeep} weight={700} />
+          <Lines x={s.x + 88} y={114} lines={[s.val]} size={22} fill={C.ink} weight={700} />
+          <Lines x={s.x + 88} y={160} lines={s.label} size={12} fill={C.inkSoft} weight={600} gap={16} />
+          {i < 2 && <path d={`M${s.x + 182},93 L${s.x + 208},93`} stroke={C.grapeDeep} strokeWidth="2.5" markerEnd="url(#arrow)" />}
         </g>
       ))}
 
-      <Lines x={320} y={205} lines={["Dấu = không phải \"bằng nhau\" như toán học — máy tính giá trị VẾ PHẢI trước,"]} size={11} fill={C.inkSoft} weight={500} />
-      <Lines x={320} y={222} lines={["rồi mới lưu KẾT QUẢ vào biến ở vế trái"]} size={11} fill={C.inkSoft} weight={500} />
+      <rect x="16" y="206" width="296" height="98" rx="12" fill={C.mint} fillOpacity="0.1" stroke={C.mint} strokeWidth="1.5" />
+      <Lines x={164} y={230} lines={["🔄 Gán đồng thời & hoán đổi"]} size={12.5} fill={C.mintDeep} weight={700} />
+      <text x="164" y="256" fontSize="12" fill={C.ink} fontFamily="monospace" textAnchor="middle">
+        x, y = 10, 7  →  x, y = y, x
+      </text>
+      <Lines x={164} y={282} lines={["Kết quả: x = 7, y = 10"]} size={12} fill={C.mintDeep} weight={600} />
 
-      <rect x="70" y="248" width="220" height="58" rx="10" fill={C.mint} fillOpacity="0.12" stroke={C.mint} strokeWidth="1.5" />
-      <Lines x={180} y={268} lines={["vi = 200000"]} size={11} fill={C.mintDeep} weight={700} />
-      <Lines x={180} y={286} lines={["ban_dau = vi   → ban_dau cũng = 200000"]} size={10} fill={C.inkSoft} weight={500} />
-
-      <rect x="350" y="248" width="220" height="58" rx="10" fill={C.bubble} fillOpacity="0.12" stroke={C.bubble} strokeWidth="1.5" />
-      <Lines x={460} y={268} lines={["vi = vi - 50000  → vi = 150000"]} size={10.5} fill={C.bubbleDeep} weight={700} />
-      <Lines x={460} y={286} lines={["ban_dau vẫn giữ 200000 — không đổi theo"]} size={10} fill={C.inkSoft} weight={500} />
+      <rect x="328" y="206" width="296" height="98" rx="12" fill={C.bubble} fillOpacity="0.1" stroke={C.bubble} strokeWidth="1.5" />
+      <Lines x={476} y={230} lines={["📋 Sao chép giá trị độc lập"]} size={12.5} fill={C.bubbleDeep} weight={700} />
+      <text x="476" y="256" fontSize="12" fill={C.ink} fontFamily="monospace" textAnchor="middle">
+        x = 10; y = x; x = 20
+      </text>
+      <Lines x={476} y={282} lines={["y vẫn giữ 10, không đổi theo x"]} size={12} fill={C.bubbleDeep} weight={600} />
     </Frame>
   );
 }
 
-// ── Bài 17: Quy tắc đặt tên biến & gán đồng thời / hoán đổi giá trị ─────────
+// ── Bài 17: Quy tắc đặt tên biến & phân biệt từ khoá Python 3.x ──────────────
 function QuyTacDatTen() {
-  const valid = ["diem_toan", "tong", "banKinh2"];
+  const valid = [
+    { name: "_name", why: "bắt đầu bằng _" },
+    { name: "diem_toan", why: "dùng gạch dưới" },
+    { name: "xyzABC", why: "chữ hoa & thường" },
+    { name: "_if", why: "khác từ khoá if" },
+  ];
   const invalid = [
-    { name: "2diem", why: "bắt đầu bằng chữ số" },
-    { name: '"diem toan"', why: "chứa dấu cách" },
-    { name: "class", why: "trùng từ khoá Python" },
+    { name: "12abc", why: "bắt đầu bằng số" },
+    { name: "My country", why: "chứa dấu cách" },
+    { name: "m123&b", why: "kí tự lạ &" },
+    { name: "global", why: "trùng từ khoá" },
   ];
 
   return (
-    <Frame viewBox="0 0 640 300">
-      <rect x="15" y="15" width="300" height="180" rx="16" fill={C.white} stroke={C.mint} strokeWidth="2" />
-      <rect x="15" y="15" width="300" height="34" rx="16" fill={C.mint} fillOpacity="0.12" />
-      <Lines x={165} y={37} lines={["✅ Tên biến hợp lệ"]} size={12.5} fill={C.mintDeep} weight={700} />
+    <Frame viewBox="0 0 640 326">
+      {/* Cột trái: Hợp lệ */}
+      <rect x="14" y="14" width="298" height="212" rx="14" fill={C.white} stroke={C.mint} strokeWidth="2" />
+      <rect x="14" y="14" width="298" height="36" rx="14" fill={C.mint} fillOpacity="0.14" />
+      <Lines x={163} y={37} lines={["✅ Tên biến hợp lệ"]} size={12.5} fill={C.mintDeep} weight={700} />
       {valid.map((v, i) => (
         <g key={i}>
-          <rect x="35" y={60 + i * 42} width="260" height="32" rx="8" fill={C.mint} fillOpacity="0.1" />
-          <text x="50" y={81 + i * 42} fontSize="12" fill={C.ink} fontFamily="monospace" fontWeight={600}>
-            {v}
-          </text>
-        </g>
-      ))}
-
-      <rect x="325" y="15" width="300" height="180" rx="16" fill={C.white} stroke={C.bubble} strokeWidth="2" />
-      <rect x="325" y="15" width="300" height="34" rx="16" fill={C.bubble} fillOpacity="0.12" />
-      <Lines x={475} y={37} lines={["❌ Tên biến KHÔNG hợp lệ"]} size={12.5} fill={C.bubbleDeep} weight={700} />
-      {invalid.map((v, i) => (
-        <g key={i}>
-          <rect x="345" y={60 + i * 42} width="260" height="32" rx="8" fill={C.bubble} fillOpacity="0.1" />
-          <text x="360" y={81 + i * 42} fontSize="12" fill={C.ink} fontFamily="monospace" fontWeight={600}>
+          <rect x="24" y={60 + i * 39} width="278" height="31" rx="8" fill={C.mint} fillOpacity="0.09" />
+          <text x="34" y={80 + i * 39} fontSize="12.5" fill={C.ink} fontFamily="monospace" fontWeight={700}>
             {v.name}
           </text>
-          <text x="480" y={81 + i * 42} fontSize="9.5" fill={C.bubbleDeep} fontWeight={600} textAnchor="end">
+          <text x="292" y={80 + i * 39} fontSize="12" fill={C.mintDeep} fontWeight={600} textAnchor="end">
             {v.why}
           </text>
         </g>
       ))}
 
-      <rect x="70" y="215" width="500" height="70" rx="12" fill={C.grape} fillOpacity="0.08" stroke={C.grape} strokeWidth="1.5" />
-      <Lines x={320} y={238} lines={["🔄 Hoán đổi giá trị chỉ trong một dòng: a, b = b, a"]} size={12} fill={C.grapeDeep} weight={700} />
-      <text x="180" y="266" fontSize="12" fill={C.ink} fontFamily="monospace" textAnchor="middle">a = 3, b = 7</text>
-      <path d="M280,260 L360,260" stroke={C.grapeDeep} strokeWidth="2.5" markerEnd="url(#arrow)" />
-      <text x="460" y="266" fontSize="12" fill={C.ink} fontFamily="monospace" textAnchor="middle">a = 7, b = 3</text>
+      {/* Cột phải: Không hợp lệ */}
+      <rect x="328" y="14" width="298" height="212" rx="14" fill={C.white} stroke={C.bubble} strokeWidth="2" />
+      <rect x="328" y="14" width="298" height="36" rx="14" fill={C.bubble} fillOpacity="0.14" />
+      <Lines x={477} y={37} lines={["❌ Tên biến KHÔNG hợp lệ"]} size={12.5} fill={C.bubbleDeep} weight={700} />
+      {invalid.map((v, i) => (
+        <g key={i}>
+          <rect x="338" y={60 + i * 39} width="278" height="31" rx="8" fill={C.bubble} fillOpacity="0.09" />
+          <text x="348" y={80 + i * 39} fontSize="12.5" fill={C.ink} fontFamily="monospace" fontWeight={700}>
+            {v.name}
+          </text>
+          <text x="606" y={80 + i * 39} fontSize="12" fill={C.bubbleDeep} fontWeight={600} textAnchor="end">
+            {v.why}
+          </text>
+        </g>
+      ))}
+
+      {/* Hộp chú ý dưới */}
+      <rect x="14" y="238" width="612" height="74" rx="12" fill={C.grape} fillOpacity="0.08" stroke={C.grape} strokeWidth="1.5" />
+      <Lines x={320} y={264} lines={["⚠️ Phân biệt chữ hoa/thường & Từ khoá Python 3.x"]} size={12.5} fill={C.grapeDeep} weight={700} />
+      <Lines
+        x={320}
+        y={290}
+        lines={["diem và Diem là 2 biến khác nhau  ·  True là từ khoá (cấm), còn true hợp lệ"]}
+        size={12}
+        fill={C.ink}
+        weight={500}
+      />
     </Frame>
   );
 }
 
-// ── Bài 17: Bảy phép toán số học và độ ưu tiên trong Python ─────────────────
+// ── Bài 17: Phép toán trên kiểu số & kiểu xâu, thứ tự ưu tiên (SGK tr. 93–94) ─
 function PhepToanPython() {
-  const ops = [
-    { sym: "+", name: "Cộng", ex: "5 + 3", res: "8" },
-    { sym: "-", name: "Trừ", ex: "5 - 3", res: "2" },
-    { sym: "*", name: "Nhân", ex: "5 * 3", res: "15" },
-    { sym: "/", name: "Chia (số thực)", ex: "5 / 2", res: "2.5" },
-    { sym: "//", name: "Chia lấy nguyên", ex: "5 // 2", res: "2" },
-    { sym: "%", name: "Chia lấy dư", ex: "5 % 2", res: "1" },
-    { sym: "**", name: "Luỹ thừa", ex: "2 ** 3", res: "8" },
+  const numLeft = [
+    "+   5 + 3  →  8",
+    "-   5 - 3  →  2",
+    "*   5 * 3  →  15",
+    "/   5 / 2  →  2.5 (thực)",
   ];
-  const grains = [1, 2, 4, 8, 16, 32, 64];
+  const numRight = [
+    "//  7 // 2 →  3 (nguyên)",
+    "%   7 % 2  →  1 (số dư)",
+    "**  2 ** 3 →  8 (luỹ thừa)",
+  ];
 
   return (
-    <Frame viewBox="0 0 640 340">
-      {ops.map((o, i) => {
-        const col = i % 4;
-        const row = Math.floor(i / 4);
-        const x = 20 + col * 155;
-        const y = 15 + row * 100;
-        return (
-          <g key={i}>
-            <rect x={x} y={y} width="145" height="88" rx="10" fill={C.white} stroke={C.grape} strokeWidth="1.5" />
-            <rect x={x} y={y} width="145" height="28" rx="10" fill={C.grape} fillOpacity="0.12" />
-            <text x={x + 72} y={y + 20} fontSize="13" fill={C.grapeDeep} fontWeight={700} textAnchor="middle" fontFamily="monospace">
-              {o.sym}  {o.name}
-            </text>
-            <text x={x + 72} y={y + 48} fontSize="11" fill={C.inkSoft} textAnchor="middle" fontFamily="monospace">
-              {o.ex}
-            </text>
-            <text x={x + 72} y={y + 72} fontSize="15" fill={C.ink} fontWeight={700} textAnchor="middle">
-              = {o.res}
-            </text>
-          </g>
-        );
-      })}
-
-      <Lines x={320} y={232} lines={["Độ ưu tiên: ** trước → * / // % → + - sau cùng (giống toán học, dùng ngoặc để đổi thứ tự)"]} size={10.5} fill={C.inkSoft} weight={600} />
-
-      <Lines x={320} y={258} lines={["🌾 Luỹ thừa lớn nhanh khủng khiếp: mỗi ô bàn cờ nhân đôi hạt gạo ô trước (2ⁿ)"]} size={11} fill={C.grapeDeep} weight={700} />
-      {grains.map((g, i) => (
-        <g key={i}>
-          <rect x={70 + i * 72} y={330 - g} width="46" height={g} fill={C.sun} fillOpacity="0.8" />
-          <Lines x={93 + i * 72} y={330 - g - 8} lines={[String(g)]} size={10} fill={C.sunDeep} weight={700} />
-          <Lines x={93 + i * 72} y={338} lines={[`ô ${i + 1}`]} size={9} fill={C.inkSoft} weight={500} />
-        </g>
+    <Frame viewBox="0 0 640 356">
+      {/* Thẻ trái: 7 phép toán kiểu số */}
+      <rect x="14" y="14" width="370" height="176" rx="14" fill={C.white} stroke={C.grape} strokeWidth="2" />
+      <rect x="14" y="14" width="370" height="34" rx="14" fill={C.grape} fillOpacity="0.12" />
+      <Lines x={199} y={36} lines={["🔢 7 phép toán trên dữ liệu kiểu số"]} size={12.5} fill={C.grapeDeep} weight={700} />
+      {numLeft.map((line, i) => (
+        <text key={i} x="26" y={74 + i * 28} fontSize="12" fill={C.ink} fontFamily="monospace" fontWeight={600}>
+          {line}
+        </text>
       ))}
+      {numRight.map((line, i) => (
+        <text key={i} x="206" y={74 + i * 28} fontSize="12" fill={C.ink} fontFamily="monospace" fontWeight={600}>
+          {line}
+        </text>
+      ))}
+
+      {/* Thẻ phải: 2 phép toán kiểu xâu */}
+      <rect x="396" y="14" width="230" height="176" rx="14" fill={C.white} stroke={C.mint} strokeWidth="2" />
+      <rect x="396" y="14" width="230" height="34" rx="14" fill={C.mint} fillOpacity="0.14" />
+      <Lines x={511} y={36} lines={["🔤 Phép toán kiểu xâu"]} size={12.5} fill={C.mintDeep} weight={700} />
+      <Lines x={410} y={72} lines={["+  Nối hai xâu:"]} size={12} fill={C.mintDeep} weight={700} anchor="start" />
+      <text x="410" y={93} fontSize="12" fill={C.ink} fontFamily="monospace">
+        &quot;Hà Nội&quot;+&quot;VN&quot; → &quot;Hà NộiVN&quot;
+      </text>
+      <Lines x={410} y={122} lines={["*  Lặp xâu n lần:"]} size={12} fill={C.mintDeep} weight={700} anchor="start" />
+      <text x="410" y={143} fontSize="12" fill={C.ink} fontFamily="monospace">
+        &quot;12&quot;*3 → &quot;121212&quot;
+      </text>
+      <text x="410" y={168} fontSize="12" fill={C.inkSoft} fontFamily="monospace">
+        &quot;abc&quot;*0 → &quot;&quot; (rỗng)
+      </text>
+
+      {/* Hàng giữa: Thứ tự ưu tiên */}
+      <rect x="14" y="204" width="612" height="68" rx="12" fill={C.sun} fillOpacity="0.14" stroke={C.sunDeep} strokeWidth="1.5" />
+      <Lines
+        x={320}
+        y={230}
+        lines={["⚡ Ưu tiên: ngoặc ( )  →  luỹ thừa **  →  *  /  //  %  →  +  -"]}
+        size={12.5}
+        fill={C.sunDeep}
+        weight={700}
+      />
+      <Lines
+        x={320}
+        y={255}
+        lines={["Riêng phép ** tính từ PHẢI sang TRÁI:  4**2**3 = 4**(2**3) = 65536"]}
+        size={12}
+        fill={C.ink}
+        weight={600}
+      />
+
+      {/* Hàng dưới: Lưu ý kiểu dữ liệu */}
+      <rect x="14" y="284" width="612" height="58" rx="12" fill={C.bubble} fillOpacity="0.1" stroke={C.bubble} strokeWidth="1.5" />
+      <Lines
+        x={320}
+        y={308}
+        lines={["• Phép / luôn trả số thực; biểu thức có cả nguyên và thực → kết quả số thực"]}
+        size={12}
+        fill={C.bubbleDeep}
+        weight={600}
+      />
+      <Lines
+        x={320}
+        y={329}
+        lines={["• Không cộng trực tiếp số với xâu (ví dụ 5 + \"Tin\" gây lỗi TypeError)"]}
+        size={12}
+        fill={C.inkSoft}
+        weight={500}
+      />
     </Frame>
   );
 }
