@@ -1,88 +1,119 @@
 import type { LessonExtra } from "@/lib/types";
 
-// Bài 17. Biến và lệnh gán
+// Bài 17. Biến và lệnh gán (SGK trang 91–96)
 const extra: LessonExtra = {
   tf: [
     {
       id: "b17-tf1",
       context:
-        "Chợ phiên xã họp vào chủ nhật hằng tuần, mẹ bạn Trà mang mật ong rừng xuống bán với giá 150 nghìn đồng một chai. Mọi lần mẹ đều nhẩm tính bằng miệng rồi ghi vào cuốn sổ nhỏ, có hôm vội quá cộng nhầm mất cả trăm nghìn. Sau khi học bài về biến và lệnh gán, Trà xin phép mẹ viết một chương trình nhỏ để tính tiền cho nhanh và chính xác. Trà đặt tên biến thật rõ ràng rồi chạy thử với trường hợp khách mua 3 chai.",
+        "Chợ phiên xã họp vào chủ nhật hằng tuần, mẹ bạn Trà mang mật ong rừng xuống bán với giá 150 nghìn đồng một chai. Mọi lần mẹ đều nhẩm tính rồi ghi sổ, có hôm vội quá cộng nhầm. Sau khi học Bài 17, Trà viết một đoạn chương trình nhỏ bằng Python để tính tiền khi khách mua 3 chai và lưu kết quả vào biến.",
       code: "gia = 150\nso_chai = 3\ntien = gia * so_chai\nprint(tien)",
       statements: [
         {
-          text: "Chương trình dùng ba biến: gia, so_chai và tien.",
+          text: "Chương trình sử dụng ba biến là gia, so_chai và tien.",
           answer: true,
-          explain: "Ba tên gia, so_chai, tien đều là biến được tạo bằng lệnh gán.",
+          explain: "Cả ba tên đều được khởi tạo bằng lệnh gán để lưu giữ giá trị dùng trong chương trình.",
         },
         {
-          text: "Chạy chương trình, màn hình in ra 450.",
+          text: "Sau câu lệnh gán gia = 150, kiểu dữ liệu của biến gia được Python tự xác định là số nguyên.",
           answer: true,
-          explain: "tien = 150 × 3 = 450.",
+          explain: "Biến trong Python được xác định kiểu dữ liệu tại thời điểm gán giá trị, không cần khai báo kiểu trước.",
         },
         {
-          text: "Dấu = trong dòng tien = gia * so_chai có nghĩa là so sánh xem hai vế có bằng nhau không.",
+          text: "Dấu = trong lệnh tien = gia * so_chai dùng để kiểm tra xem hai vế có bằng nhau hay không.",
           answer: false,
-          explain: "Một dấu = là LỆNH GÁN: tính vế phải rồi lưu vào biến vế trái; so sánh phải dùng ==.",
+          explain: "Dấu = là lệnh gán: tính giá trị biểu thức bên phải trước rồi lưu kết quả vào biến bên trái.",
         },
         {
-          text: "Tên biến so_chai hợp lệ trong Python vì gồm chữ thường và dấu gạch dưới.",
+          text: "Tên biến so_chai hợp lệ vì chỉ gồm chữ cái tiếng Anh và kí tự gạch dưới.",
           answer: true,
-          explain: "Chữ cái, chữ số, gạch dưới và không bắt đầu bằng số — đúng quy tắc đặt tên.",
+          explain: "Tên biến hợp lệ gồm chữ cái tiếng Anh, chữ số 0–9 và gạch dưới _, không bắt đầu bằng chữ số.",
         },
       ],
     },
     {
       id: "b17-tf2",
       context:
-        "Bạn Páo theo dõi số bước chân đi bộ mỗi ngày bằng đồng hồ thông minh và muốn cộng dồn bằng Python. Páo viết đoạn lệnh dưới đây rồi đố bạn cùng bàn đoán giá trị cuối cùng của biến tong. Bạn cùng bàn lại khăng khăng dòng thứ ba \"vô lí vì tong không thể bằng chính nó cộng thêm\".",
-      code: "tong = 0\ntong = tong + 5200\ntong = tong + 6800",
+        "Bạn Páo theo dõi số bước chân đi bộ mỗi ngày và dùng Python để cộng dồn cũng như thử hoán đổi chỉ tiêu bước chân của hai ngày. Páo viết đoạn lệnh sau rồi đố bạn cùng bàn đoán giá trị cuối cùng của các biến.",
+      code: "tong = 0\ntong = tong + 5200\ntong = tong + 6800\nx, y = 10, 7\nx, y = y, x",
       statements: [
         {
-          text: "Sau khi chạy hết đoạn lệnh, biến tong có giá trị 12000.",
+          text: "Sau khi chạy hết ba dòng đầu, biến tong có giá trị 12000.",
           answer: true,
-          explain: "0 + 5200 = 5200, rồi 5200 + 6800 = 12000.",
+          explain: "Ban đầu tong = 0, cộng thêm 5200 được 5200, rồi cộng tiếp 6800 được 12000.",
         },
         {
-          text: "Lệnh tong = tong + 6800 là vô lí về mặt toán học nên Python báo lỗi.",
+          text: "Lệnh tong = tong + 6800 là vô lí về mặt toán học nên Python sẽ báo lỗi cú pháp.",
           answer: false,
-          explain: "Đây không phải phương trình: máy tính lấy giá trị HIỆN TẠI của tong, cộng 6800, gán KẾT QUẢ trở lại — hợp lệ và rất thông dụng.",
+          explain: "Trong Python, đây là lệnh gán: lấy giá trị hiện tại của tong cộng 6800 rồi gán lại vào biến tong.",
         },
         {
-          text: "Giá trị của một biến có thể thay đổi nhiều lần trong khi chương trình chạy.",
-          answer: true,
-          explain: "Đúng bản chất của biến — tong đổi giá trị ba lần trong ví dụ.",
+          text: "Nếu bỏ dòng tong = 0 ở đầu, dòng thứ hai vẫn chạy bình thường và tự coi tong ban đầu bằng 0.",
+          answer: false,
+          explain: "Mọi biến có mặt trong biểu thức bên phải đều phải được xác định giá trị trước; chưa gán mà đọc sẽ báo lỗi.",
         },
         {
-          text: "Nếu bỏ dòng đầu tong = 0 thì dòng thứ hai sẽ gây lỗi vì tong chưa tồn tại.",
+          text: "Sau hai dòng cuối, giá trị hai biến được hoán đổi thành x = 7 và y = 10.",
           answer: true,
-          explain: "Vế phải cần đọc giá trị của tong — biến chưa được tạo sẽ gây NameError.",
+          explain: "Python hỗ trợ gán đồng thời nhiều biến: số biến bên trái bằng số giá trị bên phải, giúp hoán đổi x và y trong một dòng.",
         },
       ],
     },
     {
       id: "b17-tf3",
       context:
-        "Ôn bài về phép toán, nhóm bạn Dở chơi trò \"máy tính sống\": một bạn hô biểu thức, cả nhóm bấm máy tính giấy nhẩm kết quả theo đúng quy tắc của Python. Vòng chơi hôm nay gồm các biểu thức: 17 // 5, 17 % 5, 2 ** 4 và 6 + 4 * 2. Trận đấu nảy lửa vì có bạn quên mất thứ tự ưu tiên phép toán.",
+        "Ôn tập về các phép toán trên kiểu số và kiểu xâu kí tự (SGK trang 93–94), nhóm bạn Dở viết các biểu thức dưới đây vào chế độ gõ lệnh trực tiếp để kiểm tra quy tắc ưu tiên và kiểu kết quả của Python.",
+      code: `a = 17 // 5
+b = 17 % 5
+c = 4 ** 2 ** 3
+d = "đô rê mi " * 2 + "pha"`,
       statements: [
         {
-          text: "17 // 5 cho kết quả 3.",
+          text: "Giá trị của a bằng 3 và giá trị của b bằng 2.",
           answer: true,
-          explain: "// là chia lấy nguyên: 17 chia 5 được 3 (dư 2).",
+          explain: "17 chia lấy thương nguyên cho 5 được 3 (//), còn phần dư là 2 (%).",
         },
         {
-          text: "17 % 5 cho kết quả 2.",
-          answer: true,
-          explain: "% là chia lấy dư: 17 = 5 × 3 + 2.",
-        },
-        {
-          text: "2 ** 4 cho kết quả 8.",
+          text: "Biểu thức c = 4 ** 2 ** 3 được tính từ trái sang phải nên cho kết quả bằng 4096.",
           answer: false,
-          explain: "** là luỹ thừa: 2⁴ = 16, không phải 2 × 4 = 8.",
+          explain: "Riêng phép luỹ thừa ** thực hiện từ phải sang trái: 4 ** (2 ** 3) = 4 ** 8 = 65536.",
         },
         {
-          text: "6 + 4 * 2 cho kết quả 14 vì phép nhân được ưu tiên thực hiện trước phép cộng.",
+          text: "Biểu thức d sử dụng cả phép lặp xâu (*) và phép nối xâu (+), cho kết quả 'đô rê mi đô rê mi pha'.",
           answer: true,
-          explain: "Nhân chia trước, cộng trừ sau: 4 × 2 = 8, rồi 6 + 8 = 14.",
+          explain: "Phép lặp xâu thực hiện trước tạo ra 'đô rê mi đô rê mi ', rồi nối thêm 'pha'.",
+        },
+        {
+          text: "Nếu thực hiện phép tính a + d (cộng biến kiểu số a với biến kiểu xâu d), Python tự động ghép thành xâu '3đô rê mi...'.",
+          answer: false,
+          explain: "Không thể thực hiện phép cộng giữa dữ liệu kiểu số và dữ liệu kiểu xâu kí tự — Python sẽ báo lỗi.",
+        },
+      ],
+    },
+    {
+      id: "b17-tf4",
+      context:
+        "Trong giờ thực hành phân biệt biến và từ khoá, cô giáo đưa ra danh sách các tên định danh gồm: _if, global, nolocal, return, true và True rồi yêu cầu các nhóm xác định tên nào hợp lệ để đặt làm tên biến trong Python phiên bản 3.x.",
+      statements: [
+        {
+          text: "Từ khoá là các từ đặc biệt tham gia vào cấu trúc của ngôn ngữ lập trình nên không được đặt làm tên biến.",
+          answer: true,
+          explain: "Đặt tên biến trùng từ khoá (như if = 12 hay global = 1) sẽ bị Python báo lỗi SyntaxError.",
+        },
+        {
+          text: "Trong danh sách trên, tên _if là tên biến hợp lệ vì không trùng với từ khoá if.",
+          answer: true,
+          explain: "_if bắt đầu bằng dấu gạch dưới và gồm các chữ cái tiếng Anh, khác với từ khoá if.",
+        },
+        {
+          text: "Cả hai tên true và True đều là từ khoá của Python nên đều bị cấm dùng làm tên biến.",
+          answer: false,
+          explain: "Python phân biệt chữ hoa/thường: True là từ khoá, còn true (chữ t thường) không phải từ khoá nên vẫn đặt tên biến được.",
+        },
+        {
+          text: "Hai tên global và return đều là từ khoá của Python 3.x nên không hợp lệ để đặt tên biến.",
+          answer: true,
+          explain: "Cả global và return đều nằm trong bảng từ khoá Python 3.x ở SGK trang 95.",
         },
       ],
     },
@@ -90,15 +121,15 @@ const extra: LessonExtra = {
   essay: [
     {
       id: "b17-es1",
-      q: "Biến là gì? Nêu quy tắc đặt tên biến trong Python và cho 3 ví dụ tên hợp lệ, 3 ví dụ tên không hợp lệ (kèm lí do).",
+      q: "Phân biệt khái niệm biến và từ khoá trong Python. Nêu quy tắc đặt tên biến và giải thích vì sao _if, true là tên biến hợp lệ còn 12abc, My country, True không hợp lệ.",
       answer:
-        "- Biến là tên của một vùng nhớ lưu giá trị; giá trị có thể thay đổi khi chương trình chạy nhờ lệnh gán.\n- Quy tắc: chỉ gồm chữ cái, chữ số, dấu gạch dưới; không bắt đầu bằng chữ số; không trùng từ khoá (if, for, while...); phân biệt hoa/thường; nên đặt tên gợi nghĩa.\n- Hợp lệ: diem_toan, tong, banKinh2.\n- Không hợp lệ: 2diem (bắt đầu bằng số), diem toan (chứa dấu cách), for (trùng từ khoá).",
+        "- Biến là tên (định danh) của một vùng nhớ dùng để lưu trữ giá trị có thể thay đổi khi thực hiện chương trình.\n- Từ khoá là các từ tiếng Anh đặc biệt tham gia vào cấu trúc của ngôn ngữ lập trình; không được phép đặt tên biến trùng với từ khoá.\n- Quy tắc đặt tên biến: chỉ gồm các chữ cái tiếng Anh, chữ số 0–9 và dấu gạch dưới (_); không bắt đầu bằng chữ số; phân biệt chữ hoa và chữ thường; không trùng từ khoá.\n- Giải thích ví dụ:\n  + _if hợp lệ vì bắt đầu bằng _, khác với từ khoá if.\n  + true hợp lệ vì Python phân biệt hoa/thường nên true không trùng với từ khoá True.\n  + 12abc sai vì bắt đầu bằng chữ số.\n  + My country sai vì chứa dấu cách.\n  + True sai vì trùng với từ khoá True.",
     },
     {
       id: "b17-es2",
-      q: "Viết chương trình Python: cho trước cạnh a của hình vuông (gán a = 5), tính và in ra chu vi, diện tích hình vuông đó. Giải thích từng dòng lệnh của em.",
+      q: "Viết chương trình Python giải bài toán đổi thời gian (Vận dụng 1, SGK trang 96): gán ss = 684500 (giây), sử dụng phép chia lấy thương nguyên (//) và chia lấy số dư (%) để đổi sang số ngày, giờ, phút, giây rồi in ra màn hình. Biết 1 ngày = 86 400 giây, 1 giờ = 3 600 giây, 1 phút = 60 giây.",
       answer:
-        "a = 5              # gán độ dài cạnh cho biến a\nchu_vi = 4 * a     # chu vi hình vuông = 4 lần cạnh\ndien_tich = a * a  # diện tích = cạnh nhân cạnh (hoặc a ** 2)\nprint(chu_vi)      # in 20\nprint(dien_tich)   # in 25\nGiải thích: dòng 1 tạo biến a giữ dữ liệu vào; dòng 2, 3 dùng lệnh gán tính giá trị biểu thức vế phải rồi lưu vào biến vế trái; hai lệnh print đưa kết quả ra màn hình.",
+        "ss = 684500\nngay = ss // 86400\ndu = ss % 86400\ngio = du // 3600\ndu = du % 3600\nphut = du // 60\ngiay = du % 60\nprint(ss, \"giây =\", ngay, \"ngày\", gio, \"giờ\", phut, \"phút\", giay, \"giây\")\n\nGiải thích: phép // lấy phần nguyên của đơn vị lớn hơn (ngày, giờ, phút), còn phép % giữ lại số giây còn dư để tiếp tục quy đổi sang đơn vị nhỏ hơn. Kết quả in ra: 684500 giây = 7 ngày 22 giờ 8 phút 20 giây.",
     },
   ],
 };
