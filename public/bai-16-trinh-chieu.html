@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <title>Bài 16 · Ngôn ngữ lập trình bậc cao và Python — Tin học 10 · THPT Na Rì</title>
+  <style>
+    :root {
+      --paper: #f7f6f0;
+      --ink: #142334;
+      --muted: #4b5d70;
+      --blue: #1d4ed8;
+      --teal: #047857;
+      --py-sky: #38bdf8;
+      --py-gold: #facc15;
+      --py-dark: #0f172a;
+      --py-panel: #162238;
+      --line: #d3d8d2;
+      --scale: 1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #070d18;
+      color: var(--ink);
+      font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+      overflow: hidden;
+    }
+    button, a, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--py-gold);
+      outline-offset: 2px;
+    }
+    button:disabled { cursor: default; opacity: 0.4; }
+    code, pre, .mono {
+      font-family: 'Consolas', 'Cascadia Code', 'Courier New', monospace;
+    }
+
+    #viewport {
+      height: calc(100dvh - 64px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .deck {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      flex-shrink: 0;
+      transform: scale(var(--scale));
+      transform-origin: center center;
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      background: var(--paper);
+      padding: 40px 60px 44px;
+      display: none;
+      overflow: hidden;
+    }
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+      animation: enter 0.24s ease-out;
+    }
+    .slide.dark {
+      background: radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.16), transparent 42%),
+                  radial-gradient(circle at 12% 85%, rgba(250, 204, 21, 0.11), transparent 40%),
+                  var(--py-dark);
+      color: #f8fafc;
+    }
+    .slide.teal {
+      background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%);
+      color: #f8fafc;
+    }
+
+    .eyebrow {
+      font-size: 16px;
+      font-weight: 750;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      margin: 0 0 14px;
+      color: var(--blue);
+    }
+    .dark .eyebrow, .teal .eyebrow { color: var(--py-gold); }
+
+    h1, h2, h3, p { margin: 0; }
+    h1 {
+      font-size: 62px;
+      line-height: 1.1;
+      letter-spacing: -1.8px;
+      font-weight: 800;
+      max-width: 1080px;
+    }
+    h2 {
+      font-size: 40px;
+      line-height: 1.18;
+      letter-spacing: -0.9px;
+      font-weight: 800;
+      max-width: 1120px;
+      margin-bottom: 20px;
+    }
+    h3 {
+      font-size: 24px;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    p, li {
+      font-size: 23px;
+      line-height: 1.45;
+    }
+    strong { font-weight: 750; }
+    .accent { color: var(--blue); }
+    .dark .accent, .teal .accent { color: var(--py-sky); }
+    .gold { color: var(--py-gold); }
+    .lead { font-size: 29px; line-height: 1.38; max-width: 1060px; }
+    .small { font-size: 19px; line-height: 1.45; color: var(--muted); }
+    .dark .small, .teal .small { color: #cbd5e1; }
+
+    .content {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .split.wide { grid-template-columns: 1.15fr 0.85fr; }
+    .three {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .four-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 22px;
+    }
+    .dark .card {
+      background: var(--py-panel);
+      border-color: rgba(56, 189, 248, 0.28);
+    }
+    .card-top-blue { border-top: 4px solid var(--blue); }
+    .card-top-teal { border-top: 4px solid var(--teal); }
+    .card-top-gold { border-top: 4px solid #d97706; }
+
+    .rows { display: flex; flex-direction: column; gap: 0; }
+    .row {
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 16px;
+      padding: 13px 0;
+      border-top: 1px solid var(--line);
+      align-items: start;
+    }
+    .row b:first-child {
+      font-size: 25px;
+      color: var(--blue);
+    }
+    .dark .row { border-color: rgba(148, 163, 184, 0.25); }
+    .dark .row b:first-child { color: var(--py-gold); }
+    .row p { font-size: 23px; }
+    .row .small { font-size: 18.5px; margin-top: 3px; }
+
+    .code-box {
+      background: #0b1324;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 16px 20px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      font-family: 'Consolas', 'Cascadia Code', 'Courier New', monospace;
+      font-size: 19px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      overflow: hidden;
+    }
+    .code-box .kw { color: #f472b6; font-weight: 700; }
+    .code-box .fn { color: #38bdf8; }
+    .code-box .str { color: #86efac; }
+    .code-box .cm { color: #94a3b8; }
+    .code-box .num { color: #fde047; }
+    .code-box .err { color: #fca5a5; }
+
+    .callout {
+      border-left: 5px solid var(--blue);
+      padding: 13px 20px;
+      background: #e6eefc;
+      border-radius: 0 10px 10px 0;
+      font-size: 22px;
+      line-height: 1.42;
+    }
+    .callout.amber {
+      border-color: #d97706;
+      background: #fef3c7;
+      color: #78350f;
+    }
+    .callout.teal {
+      border-color: var(--teal);
+      background: #e2f5ee;
+      color: #064e3b;
+    }
+    .dark .callout {
+      background: #172a46;
+      border-color: var(--py-gold);
+      color: #f8fafc;
+    }
+
+    .bottom {
+      margin-top: auto;
+      padding-top: 14px;
+      font-size: 19px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+    .dark .bottom, .teal .bottom { color: #cbd5e1; }
+    .number {
+      position: absolute;
+      right: 26px;
+      bottom: 18px;
+      font-size: 16px;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+    }
+    .dark .number, .teal .number { color: #94a3b8; }
+
+    .cover-sub {
+      font-size: 30px;
+      line-height: 1.35;
+      margin-top: 18px;
+      color: #cbd5e1;
+      max-width: 920px;
+    }
+    .cover-end {
+      display: flex;
+      gap: 28px;
+      margin-top: auto;
+      border-top: 1px solid rgba(148, 163, 184, 0.3);
+      padding-top: 18px;
+      font-size: 19px;
+      color: #cbd5e1;
+    }
+    .badge-pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--py-sky);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      margin-bottom: 16px;
+      align-self: flex-start;
+    }
+
+    /* Progressive reveal */
+    .answer { display: none; }
+    .answer.shown { display: block; animation: enter 0.2s ease-out; }
+    .reveal {
+      align-self: flex-start;
+      border: 1.5px solid var(--blue);
+      color: var(--blue);
+      background: transparent;
+      border-radius: 8px;
+      padding: 8px 18px;
+      font-size: 18.5px;
+      font-weight: 700;
+    }
+    .dark .reveal, .teal .reveal {
+      border-color: var(--py-gold);
+      color: var(--py-gold);
+    }
+
+    /* Quiz */
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .option {
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: #ffffff;
+      border: 2px solid #b6c2cf;
+      border-radius: 10px;
+      padding: 15px 18px;
+      font-size: 22px;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .option .letter { font-weight: 800; color: var(--blue); }
+    .option.correct { border-color: var(--teal); background: #dcfce7; }
+    .option.wrong { border-color: #dc2626; background: #fee2e2; }
+    .feedback {
+      font-size: 21px;
+      line-height: 1.4;
+      min-height: 68px;
+      padding: 12px 18px;
+      border-left: 4px solid var(--blue);
+      background: #e6eefc;
+      border-radius: 0 8px 8px 0;
+    }
+    .feedback:empty { visibility: hidden; }
+
+    /* Lab 1: Compiler flow */
+    .lab-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .tab-btn.active {
+      background: var(--py-sky);
+      color: #0f172a;
+      border-color: var(--py-sky);
+    }
+    .light-tab-btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1.5px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .light-tab-btn.active {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+    }
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1fr 48px 1fr 48px 1fr;
+      align-items: center;
+      gap: 8px;
+    }
+    .flow-box {
+      background: #0b1324;
+      border: 1.5px solid rgba(148, 163, 184, 0.35);
+      border-radius: 12px;
+      padding: 14px 16px;
+      min-height: 152px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .flow-box.lit {
+      border-color: var(--py-gold);
+      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.25);
+    }
+    .flow-arrow {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--py-gold);
+    }
+
+    /* Lab 2: IDLE Simulator */
+    .idle-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      min-height: 0;
+    }
+    .idle-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .idle-shell {
+      background: #090f1d;
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 14px 18px;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .idle-log {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      font-family: 'Consolas', 'Cascadia Code', 'Courier New', monospace;
+      font-size: 18px;
+      line-height: 1.48;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+    }
+    .idle-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      padding-top: 10px;
+    }
+    .idle-input-row span {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--py-sky);
+    }
+    .idle-input {
+      flex: 1;
+      background: #131f36;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 6px;
+      padding: 7px 12px;
+      color: #f8fafc;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 18px;
+    }
+    .btn-primary {
+      background: var(--py-gold);
+      color: #0f172a;
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .btn-chip {
+      background: #1a2944;
+      color: #e2e8f0;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 6px;
+      padding: 5px 11px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 15.5px;
+    }
+    .btn-chip:hover { background: #24395e; }
+    .editor-area {
+      width: 100%;
+      flex: 1;
+      min-height: 180px;
+      resize: none;
+      background: #090f1d;
+      color: #86efac;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    /* Steps 6 grid */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .step-card {
+      background: #ffffff;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .step-num {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      background: #dbeafe;
+      color: var(--blue);
+    }
+    .step-card p { font-size: 19px; line-height: 1.4; }
+
+    /* Error inspector + TF cards */
+    .tf-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: 13px 18px;
+      background: #ffffff;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+    }
+    .tf-item p { font-size: 21px; line-height: 1.35; }
+    .tf-btns { display: flex; gap: 8px; flex-shrink: 0; }
+    .tf-btn {
+      border: 1.5px solid #94a3b8;
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .tf-btn.picked-right { background: #dcfce7; border-color: var(--teal); color: #064e3b; }
+    .tf-btn.picked-wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+    /* Timer */
+    .timer-line { display: flex; align-items: center; gap: 14px; margin-top: 6px; }
+    #timer {
+      font-variant-numeric: tabular-nums;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--blue);
+      min-width: 84px;
+    }
+    .timer-line button {
+      background: #ffffff;
+      border: 1.5px solid var(--blue);
+      color: var(--blue);
+      border-radius: 8px;
+      padding: 7px 15px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    /* Bottom nav */
+    .nav {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 8px 18px;
+      color: #e2e8f0;
+      background: #070d18;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .nav button {
+      background: transparent;
+      border: 1px solid #475569;
+      color: #e2e8f0;
+      border-radius: 6px;
+      padding: 8px 13px;
+      font-size: 16px;
+    }
+    .nav button:hover { background: #1e293b; }
+    .nav .counter {
+      min-width: 78px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      font-size: 16px;
+    }
+    .nav .spacer { width: 16px; }
+    .progress {
+      position: fixed;
+      bottom: 64px;
+      left: 0;
+      height: 3px;
+      background: var(--py-gold);
+      transition: width 0.2s;
+      z-index: 4;
+    }
+
+    dialog {
+      border: 0;
+      border-radius: 14px;
+      background: var(--paper);
+      color: var(--ink);
+      padding: 26px 28px;
+      max-width: 900px;
+      width: 90vw;
+      max-height: 85dvh;
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.7); }
+    .dialog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .dialog-head h2 { font-size: 26px; margin: 0; }
+    .dialog-head button {
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 6px 12px;
+    }
+    .toc { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; }
+    .toc button {
+      text-align: left;
+      border: 0;
+      background: transparent;
+      border-bottom: 1px solid var(--line);
+      padding: 10px 6px;
+      color: var(--ink);
+      font-size: 16.5px;
+    }
+    .toc button[aria-current=true] { background: #dbeafe; font-weight: 750; }
+    #notes-panel { font-size: 21px; line-height: 1.55; white-space: pre-line; }
+
+    @keyframes enter {
+      from { opacity: 0.35; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+    @media (max-width: 680px) {
+      .nav { gap: 6px; padding: 8px; }
+      .nav button { font-size: 14px; padding: 7px 9px; }
+      .nav .spacer { display: none; }
+      .toc { grid-template-columns: 1fr; }
+    }
+    @media print {
+      @page { size: 1280px 720px; margin: 0; }
+      body { background: white; overflow: visible; }
+      #viewport { height: auto; display: block; overflow: visible; }
+      .deck { width: 1280px; height: auto; transform: none; }
+      .slide, .slide.active {
+        position: relative;
+        display: flex;
+        width: 1280px;
+        height: 720px;
+        page-break-after: always;
+        break-after: page;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      .nav, .progress, dialog, .reveal, .timer-line button { display: none !important; }
+      .answer { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <main id="viewport" aria-label="Bài giảng Bài 16">
+    <div class="deck" id="deck"></div>
+  </main>
+  <div class="progress" id="progress"></div>
+  <nav class="nav" aria-label="Điều khiển trình chiếu">
+    <button id="prev" aria-label="Trang trước" title="Mũi tên trái">←</button>
+    <span class="counter" id="counter" aria-live="polite"></span>
+    <button id="next" aria-label="Trang sau" title="Mũi tên phải">→</button>
+    <span class="spacer"></span>
+    <button id="reveal" title="Phím cách hoặc mũi tên xuống">Hiện ý</button>
+    <button id="toc-open" title="Phím M">Mục lục</button>
+    <button id="notes-open" title="Phím N">Gợi ý dạy</button>
+    <button id="fullscreen" title="Phím F">Toàn màn hình</button>
+  </nav>
+
+  <dialog id="toc-dialog" aria-labelledby="toc-title">
+    <div class="dialog-head">
+      <h2 id="toc-title">Bài 16 · Mục lục 16 trang</h2>
+      <button data-close>Đóng ✕</button>
+    </div>
+    <div class="toc" id="toc-list"></div>
+  </dialog>
+
+  <dialog id="notes-dialog" aria-labelledby="notes-title">
+    <div class="dialog-head">
+      <h2 id="notes-title">Gợi ý tổ chức dạy học</h2>
+      <button data-close>Đóng ✕</button>
+    </div>
+    <div id="notes-panel"></div>
+  </dialog>
+
+  <script>
+    'use strict';
+
+    // Bộ phân tích & chạy thử Python an toàn (hỗ trợ kiểu int/float/str, +, -, *, /, //, %, **, print(), #, quit()/exit())
+    function tokenizePyExpr(src) {
+      const tokens = [];
+      let i = 0;
+      const n = src.length;
+      while (i < n) {
+        const ch = src[i];
+        if (/\s/.test(ch)) { i++; continue; }
+        if (ch === '"' || ch === "'") {
+          const triple = src.slice(i, i + 3) === ch.repeat(3);
+          const delim = triple ? ch.repeat(3) : ch;
+          i += delim.length;
+          let val = '';
+          let closed = false;
+          while (i < n) {
+            if (src.slice(i, i + delim.length) === delim) {
+              i += delim.length;
+              closed = true;
+              break;
+            }
+            if (!triple && src[i] === '\n') break;
+            if (src[i] === '\\' && i + 1 < n) {
+              const nxt = src[i + 1];
+              if (nxt === 'n') val += '\n';
+              else if (nxt === 't') val += '\t';
+              else val += nxt;
+              i += 2;
+              continue;
+            }
+            val += src[i++];
+          }
+          if (!closed) throw new Error('SyntaxError: unterminated string literal');
+          tokens.push({ kind: 'str', value: val });
+          continue;
+        }
+        if (/[0-9.]/.test(ch)) {
+          let numStr = '';
+          let dots = 0;
+          while (i < n && /[0-9.]/.test(src[i])) {
+            if (src[i] === '.') dots++;
+            numStr += src[i++];
+          }
+          if (dots > 1 || numStr === '.') throw new Error('SyntaxError: invalid syntax');
+          const v = Number(numStr);
+          if (Number.isNaN(v)) throw new Error('SyntaxError: invalid syntax');
+          tokens.push({ kind: dots === 1 ? 'float' : 'int', value: v });
+          continue;
+        }
+        const two = src.slice(i, i + 2);
+        if (two === '//' || two === '**') {
+          tokens.push({ kind: 'op', value: two });
+          i += 2;
+          continue;
+        }
+        if ('+-*/%()'.includes(ch)) {
+          tokens.push({ kind: ch === '(' || ch === ')' ? ch : 'op', value: ch });
+          i++;
+          continue;
+        }
+        throw new Error('SyntaxError: invalid syntax');
+      }
+      return tokens;
+    }
+
+    function evalPyExpression(src) {
+      const tokens = tokenizePyExpr(src);
+      if (tokens.length === 0) throw new Error('SyntaxError: invalid syntax');
+      let pos = 0;
+      const peek = () => tokens[pos];
+      const next = () => tokens[pos++];
+
+      function parseAddSub() {
+        let left = parseMulDiv();
+        while (peek() && peek().kind === 'op' && (peek().value === '+' || peek().value === '-')) {
+          const op = next().value;
+          const right = parseMulDiv();
+          if (op === '+') {
+            if (left.type === 'str' && right.type === 'str') {
+              left = { type: 'str', value: left.value + right.value };
+            } else if (left.type !== 'str' && right.type !== 'str') {
+              const t = left.type === 'float' || right.type === 'float' ? 'float' : 'int';
+              left = { type: t, value: left.value + right.value };
+            } else {
+              throw new Error('TypeError: unsupported operand type(s) for +');
+            }
+          } else {
+            if (left.type === 'str' || right.type === 'str') throw new Error('TypeError: unsupported operand type(s) for -');
+            const t = left.type === 'float' || right.type === 'float' ? 'float' : 'int';
+            left = { type: t, value: left.value - right.value };
+          }
+        }
+        return left;
+      }
+
+      function parseMulDiv() {
+        let left = parseUnary();
+        while (peek() && peek().kind === 'op' && ['*', '/', '//', '%'].includes(peek().value)) {
+          const op = next().value;
+          const right = parseUnary();
+          if (op === '*') {
+            if (left.type === 'str' && right.type === 'int') {
+              left = { type: 'str', value: right.value > 0 ? left.value.repeat(right.value) : '' };
+            } else if (left.type === 'int' && right.type === 'str') {
+              left = { type: 'str', value: left.value > 0 ? right.value.repeat(left.value) : '' };
+            } else if (left.type !== 'str' && right.type !== 'str') {
+              const t = left.type === 'float' || right.type === 'float' ? 'float' : 'int';
+              left = { type: t, value: left.value * right.value };
+            } else {
+              throw new Error('TypeError: unsupported operand type(s) for *');
+            }
+          } else {
+            if (left.type === 'str' || right.type === 'str') throw new Error('TypeError: unsupported operand type(s)');
+            if (right.value === 0) throw new Error('ZeroDivisionError: division by zero');
+            if (op === '/') {
+              left = { type: 'float', value: left.value / right.value };
+            } else if (op === '//') {
+              const t = left.type === 'float' || right.type === 'float' ? 'float' : 'int';
+              left = { type: t, value: Math.floor(left.value / right.value) };
+            } else {
+              const t = left.type === 'float' || right.type === 'float' ? 'float' : 'int';
+              const rem = left.value - Math.floor(left.value / right.value) * right.value;
+              left = { type: t, value: rem };
+            }
+          }
+        }
+        return left;
+      }
+
+      function parseUnary() {
+        if (peek() && peek().kind === 'op' && (peek().value === '+' || peek().value === '-')) {
+          const op = next().value;
+          const v = parseUnary();
+          if (v.type === 'str') throw new Error('TypeError: bad operand type for unary');
+          return { type: v.type, value: op === '-' ? -v.value : v.value };
+        }
+        return parsePow();
+      }
+
+      function parsePow() {
+        const base = parsePrimary();
+        if (peek() && peek().kind === 'op' && peek().value === '**') {
+          next();
+          const exp = parseUnary();
+          if (base.type === 'str' || exp.type === 'str') throw new Error('TypeError: unsupported operand type(s) for **');
+          const res = Math.pow(base.value, exp.value);
+          const isFloat = base.type === 'float' || exp.type === 'float' || (exp.value < 0 && !Number.isInteger(res));
+          return { type: isFloat ? 'float' : 'int', value: res };
+        }
+        return base;
+      }
+
+      function parsePrimary() {
+        const tok = peek();
+        if (!tok) throw new Error('SyntaxError: invalid syntax');
+        if (tok.kind === 'int' || tok.kind === 'float' || tok.kind === 'str') {
+          next();
+          return { type: tok.kind, value: tok.value };
+        }
+        if (tok.kind === '(') {
+          next();
+          const inside = parseAddSub();
+          if (!peek() || peek().kind !== ')') throw new Error('SyntaxError: "(" was never closed');
+          next();
+          return inside;
+        }
+        throw new Error('SyntaxError: invalid syntax');
+      }
+
+      const out = parseAddSub();
+      if (pos !== tokens.length) throw new Error('SyntaxError: invalid syntax');
+      return out;
+    }
+
+    function formatPyValue(val, inInteractiveRepr) {
+      if (val.type === 'str') {
+        return inInteractiveRepr ? "'" + val.value + "'" : val.value;
+      }
+      if (val.type === 'float') {
+        const s = String(val.value);
+        return s.includes('.') || s.includes('e') ? s : s + '.0';
+      }
+      return String(val.value);
+    }
+
+    function splitArgsTopLevel(argStr) {
+      if (!argStr.trim()) return [];
+      const args = [];
+      let cur = '';
+      let i = 0;
+      let depth = 0;
+      while (i < argStr.length) {
+        const ch = argStr[i];
+        if (ch === '"' || ch === "'") {
+          const triple = argStr.slice(i, i + 3) === ch.repeat(3);
+          const delim = triple ? ch.repeat(3) : ch;
+          cur += delim;
+          i += delim.length;
+          let closed = false;
+          while (i < argStr.length) {
+            if (argStr.slice(i, i + delim.length) === delim) {
+              cur += delim;
+              i += delim.length;
+              closed = true;
+              break;
+            }
+            if (!triple && argStr[i] === '\n') break;
+            if (argStr[i] === '\\' && i + 1 < argStr.length) {
+              cur += argStr.slice(i, i + 2);
+              i += 2;
+              continue;
+            }
+            cur += argStr[i++];
+          }
+          if (!closed) throw new Error('SyntaxError: unterminated string literal');
+          continue;
+        }
+        if (ch === '(') depth++;
+        else if (ch === ')') depth--;
+        if (ch === ',' && depth === 0) {
+          args.push(cur.trim());
+          cur = '';
+          i++;
+          continue;
+        }
+        cur += ch;
+        i++;
+      }
+      if (cur.trim()) args.push(cur.trim());
+      return args;
+    }
+
+    function stripInlineComment(line) {
+      let i = 0;
+      while (i < line.length) {
+        const ch = line[i];
+        if (ch === '"' || ch === "'") {
+          const triple = line.slice(i, i + 3) === ch.repeat(3);
+          const delim = triple ? ch.repeat(3) : ch;
+          i += delim.length;
+          while (i < line.length) {
+            if (line.slice(i, i + delim.length) === delim) { i += delim.length; break; }
+            if (line[i] === '\\') { i += 2; continue; }
+            i++;
+          }
+          continue;
+        }
+        if (ch === '#') return line.slice(0, i);
+        i++;
+      }
+      return line;
+    }
+
+    function splitPyStatements(script) {
+      const stmts = [];
+      let cur = '';
+      let i = 0;
+      let depth = 0;
+      let activeDelim = null;
+      while (i < script.length) {
+        const ch = script[i];
+        if (activeDelim) {
+          if (script.slice(i, i + activeDelim.length) === activeDelim) {
+            cur += activeDelim;
+            i += activeDelim.length;
+            activeDelim = null;
+            continue;
+          }
+          if (activeDelim.length === 1 && ch === '\n') {
+            activeDelim = null;
+          } else {
+            if (ch === '\\' && i + 1 < script.length) {
+              cur += script.slice(i, i + 2);
+              i += 2;
+              continue;
+            }
+            cur += ch;
+            i++;
+            continue;
+          }
+        }
+        if (!activeDelim && (ch === '"' || ch === "'")) {
+          const triple = script.slice(i, i + 3) === ch.repeat(3);
+          activeDelim = triple ? ch.repeat(3) : ch;
+          cur += activeDelim;
+          i += activeDelim.length;
+          continue;
+        }
+        if (!activeDelim && ch === '#') {
+          while (i < script.length && script[i] !== '\n') i++;
+          continue;
+        }
+        if (ch === '(') depth++;
+        else if (ch === ')') depth--;
+        if (ch === '\n' && depth === 0) {
+          if (cur.trim()) stmts.push(cur.trim());
+          cur = '';
+          i++;
+          continue;
+        }
+        cur += ch;
+        i++;
+      }
+      if (cur.trim()) stmts.push(cur.trim());
+      return stmts;
+    }
+
+    function runPyStatement(raw, interactive) {
+      const cleaned = stripInlineComment(raw).trim();
+      if (!cleaned) return { output: '', kind: 'noop' };
+      if (/^(quit|exit)\(\s*\)$/.test(cleaned)) {
+        return { output: '[Đã kết thúc phiên làm việc IDLE]', kind: 'quit' };
+      }
+      const printMatch = cleaned.match(/^print\s*\(([\s\S]*)\)$/);
+      if (printMatch) {
+        const args = splitArgsTopLevel(printMatch[1]);
+        const rendered = args.map((a) => formatPyValue(evalPyExpression(a), false));
+        return { output: rendered.join(' '), kind: 'print' };
+      }
+      const val = evalPyExpression(cleaned);
+      if (interactive) {
+        return { output: formatPyValue(val, true), kind: val.type };
+      }
+      return { output: '', kind: val.type };
+    }
+
+    function runPyScript(source) {
+      const stmts = splitPyStatements(source);
+      const out = [];
+      for (const st of stmts) {
+        const res = runPyStatement(st, false);
+        if (res.output) out.push(res.output);
+      }
+      return out;
+    }
+
+    const reveal = (html, label = 'Mở gợi ý') =>
+      '<button class="reveal" data-reveal aria-expanded="false">' + label + '</button><div class="answer">' + html + '</div>';
+    const row = (n, title, text) =>
+      '<div class="row"><b>' + n + '</b><div><p><strong>' + title + '</strong></p>' +
+      (text ? '<p class="small">' + text + '</p>' : '') + '</div></div>';
+
+    const slides = [
+      // 01
+      {
+        title: 'Ngôn ngữ lập trình bậc cao và Python',
+        part: 'Chủ đề 5 · Bài 16 · Tin học 10 · Kết nối tri thức',
+        theme: 'dark',
+        body:
+          '<span class="badge-pill">🐍 Mở đầu hành trình lập trình · SGK trang 86–90</span>' +
+          '<h1>Ngôn ngữ lập trình<br><span class="accent">bậc cao</span> và <span class="gold">Python</span></h1>' +
+          '<p class="cover-sub">Máy tính hiểu ngôn ngữ gì, vì sao con người chọn Python,<br>và cách tạo, chạy chương trình Python đầu tiên.</p>' +
+          '<div class="cover-end"><span>THPT Na Rì</span><span>16 trang · Thực hành IDLE trực tiếp trên slide</span></div>',
+        notes: 'Thời lượng gợi ý: 45 phút (Khởi động 4p · Mục 1: 10p · Mục 2: 9p · Mục 3 + Lab IDLE: 12p · Thực hành + Luyện tập/Vận dụng: 10p).\nPhím tắt: ←/→ chuyển trang · Space/↓ mở gợi ý rồi chuyển · M mục lục · N gợi ý dạy · F toàn màn hình.'
+      },
+      // 02
+      {
+        title: 'Ngôn ngữ nào dễ hiểu nhất?',
+        part: 'Khởi động · Hình 16.1 SGK trang 86',
+        body:
+          '<p class="lead">Cùng một bài toán: <strong>nhập n số tự nhiên và tính tổng</strong>. Em thấy đoạn nào dễ đọc hiểu nhất?</p>' +
+          '<div class="three">' +
+          '<div class="card card-top-gold"><h3>1. Ngôn ngữ máy</h3><div class="code-box" style="font-size:15.5px">01101101 01101001\n01101110 00100000\n11100001 10111010\n10100101 01110100</div><p class="small" style="margin-top:8px">Toàn dãy bit nhị phân 0 và 1.</p></div>' +
+          '<div class="card card-top-blue"><h3>2. Hợp ngữ (Assembly)</h3><div class="code-box" style="font-size:15.5px">0013  RESETA EQU %0010011\nC003  INITA  LDA A #RESETA\nC005         STA A ACIA\nC00D         JMP   SIGNON</div><p class="small" style="margin-top:8px">Dùng các từ viết tắt tiếng Anh.</p></div>' +
+          '<div class="card card-top-teal"><h3>3. Ngôn ngữ Python</h3><div class="code-box" style="font-size:15.5px"><span class="cm"># Nhập và tính tổng n số</span>\nn = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"n: "</span>))\ns = <span class="num">0</span>\n<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(n):\n  a = <span class="fn">int</span>(<span class="fn">input</span>())\n  s = s + a\n<span class="fn">print</span>(<span class="str">"Tổng:"</span>, s)</div></div>' +
+          '</div>' +
+          reveal('<div class="callout teal"><strong>Nhận xét:</strong> Ngôn ngữ Python dễ đọc hiểu nhất vì câu lệnh viết gần với ngôn ngữ tự nhiên; ngôn ngữ máy và hợp ngữ rất khó đọc và khó viết.</div>', 'Xem nhận xét khởi động'),
+        notes: 'Cho học sinh quan sát nhanh 3 khung Hình 16.1 trong 30 giây, không cần giải thích chi tiết cú pháp vòng lặp for ở bài này — chỉ cần nhận ra mức độ gần gũi với ngôn ngữ tự nhiên.'
+      },
+      // 03
+      {
+        title: 'Sau bài này em sẽ:',
+        part: 'Mục tiêu bài học · SGK trang 86',
+        body:
+          '<div class="rows">' +
+          row('01', 'Biết khái niệm ngôn ngữ lập trình bậc cao và ngôn ngữ Python', 'Phân biệt ngôn ngữ máy, hợp ngữ, ngôn ngữ bậc cao và vai trò chương trình dịch.') +
+          row('02', 'Phân biệt được hai chế độ trong môi trường lập trình Python', 'Chế độ gõ lệnh trực tiếp (dấu nhắc >>>) và chế độ soạn thảo (tệp .py).') +
+          row('03', 'Biết cách tạo và thực hiện một chương trình Python', 'Thực hành tạo, lưu (Ctrl + S), chạy (F5) và thoát chương trình Bai1.py.') +
+          '</div>' +
+          '<p class="bottom">Ghi nhớ: Mọi phần kiến thức hôm nay đều có thể chạy thử trực tiếp ngay ở Slide 11.</p>',
+        notes: 'Đọc nhanh 3 mục tiêu đúng chuẩn SGK trang 86 để học sinh nắm định hướng cả tiết.'
+      },
+      // 04
+      {
+        title: 'Từ ngôn ngữ bậc cao đến ngôn ngữ máy',
+        part: '01 · Ngôn ngữ lập trình bậc cao (Lab 1)',
+        theme: 'dark',
+        body:
+          '<div class="split wide" style="align-items:start">' +
+          '<div class="rows">' +
+          row('1', 'Ngôn ngữ máy & Hợp ngữ', 'Ngôn ngữ máy viết bằng mã nhị phân; hợp ngữ dùng từ viết tắt tiếng Anh — đều không thuận tiện cho việc viết và đọc hiểu.') +
+          row('2', 'Ngôn ngữ lập trình bậc cao', 'Câu lệnh viết gần với ngôn ngữ tự nhiên (Java, C/C++, Python…), dễ viết, dễ đọc hiểu hơn.') +
+          row('3', 'Chương trình dịch', 'Máy tính chỉ thực hiện được ngôn ngữ máy, nên chương trình bậc cao phải qua chương trình dịch chuyển sang ngôn ngữ máy.') +
+          '</div>' +
+          '<div class="card">' +
+          '<div class="lab-tabs" style="justify-content:space-between;align-items:center;margin-bottom:12px">' +
+          '<span class="small" style="font-weight:700;color:#38bdf8">⚙️ Mô phỏng Chương trình dịch</span>' +
+          '<button class="btn-primary" id="run-compiler">▶ Chạy Chương trình dịch</button>' +
+          '</div>' +
+          '<div class="flow-grid">' +
+          '<div class="flow-box" id="c-src"><span class="small">Mã nguồn Python</span><code style="color:#86efac;font-size:17px">print("Xin chào!")</code><span class="small">Con người hiểu ngay</span></div>' +
+          '<div class="flow-arrow">→</div>' +
+          '<div class="flow-box" id="c-trans"><span class="small">Chương trình dịch</span><code style="color:#facc15;font-size:16px">Dịch sang mã máy</code><span class="small" id="c-status">Chờ kích hoạt…</span></div>' +
+          '<div class="flow-arrow">→</div>' +
+          '<div class="flow-box" id="c-cpu"><span class="small">CPU thực hiện</span><code style="color:#38bdf8;font-size:15px">01101101 11100001</code><span class="small" id="c-out">Màn hình: —</span></div>' +
+          '</div>' +
+          '</div>' +
+          '</div>',
+        notes: 'Bấm nút "Chạy Chương trình dịch" để học sinh quan sát chiều chuyển đổi từ mã nguồn bậc cao → chương trình dịch → ngôn ngữ máy để CPU thực hiện.'
+      },
+      // 05
+      {
+        title: 'Python — Ngôn ngữ bậc cao thông dụng',
+        part: '01 · Giới thiệu Python · SGK trang 87',
+        body:
+          '<div class="four-grid">' +
+          '<div class="card card-top-blue"><h3>👨‍💻 Ra đời năm 1991</h3><p>Do <strong>Guido van Rossum</strong> (người Hà Lan) tạo ra; câu lệnh có cú pháp đơn giản, dễ học.</p></div>' +
+          '<div class="card card-top-teal"><h3>💻 Đa nền tảng</h3><p>Môi trường lập trình dễ sử dụng, <strong>không phụ thuộc hệ điều hành</strong>; chạy trên máy tính, điện thoại, robot giáo dục…</p></div>' +
+          '<div class="card card-top-gold"><h3>🔓 Mã nguồn mở</h3><p>Có mã nguồn mở nên thu hút nhiều nhà khoa học cùng tham gia phát triển.</p></div>' +
+          '<div class="card card-top-blue"><h3>📚 Thư viện phong phú</h3><p>Hỗ trợ mạnh trí tuệ nhân tạo, phân tích dữ liệu, kĩ thuật robot…</p></div>' +
+          '</div>' +
+          '<div class="callout amber" style="margin-top:6px"><strong>Ghi nhớ SGK:</strong> Ngôn ngữ lập trình bậc cao có các câu lệnh được viết gần với ngôn ngữ tự nhiên giúp cho việc đọc, hiểu chương trình dễ dàng hơn. Python là một ngôn ngữ lập trình bậc cao phổ biến trong nghiên cứu và giáo dục.</div>',
+        notes: 'Chốt nội dung hộp kiến thức trang 87. Lưu ý nhấn mạnh Python phổ biến trong nghiên cứu và giáo dục.'
+      },
+      // 06
+      {
+        title: 'Kiểm tra nhanh · Ngôn ngữ bậc cao',
+        part: 'Củng cố Mục 1 · Chọn một đáp án',
+        quiz: {
+          q: 'Vì sao chương trình viết bằng ngôn ngữ lập trình bậc cao như Python cần có chương trình dịch trước khi máy tính thực hiện?',
+          options: [
+            'Vì bộ xử lí của máy tính chỉ hiểu và thực hiện được ngôn ngữ máy',
+            'Vì chương trình dịch giúp nén tệp mã nguồn cho nhỏ dung lượng hơn',
+            'Vì ngôn ngữ bậc cao chỉ chạy được khi máy tính đang kết nối mạng',
+            'Vì Python không thể chạy trên hệ điều hành Windows nếu chưa dịch'
+          ],
+          answer: 0,
+          explain: 'Máy tính chỉ thực hiện trực tiếp được ngôn ngữ máy (mã nhị phân), nên chương trình bậc cao cần qua chương trình dịch.'
+        },
+        notes: 'Mời 1 học sinh trả lời trước khi bấm chọn. Đáp án đúng là A.'
+      },
+      // 07
+      {
+        title: 'Hai chế độ của môi trường Python',
+        part: '02 · Môi trường lập trình Python · SGK trang 87–88',
+        body:
+          '<div class="split">' +
+          '<div class="card card-top-blue">' +
+          '<h3>⚡ 1. Chế độ gõ lệnh trực tiếp</h3>' +
+          '<div class="code-box" style="margin:10px 0;font-size:17px">>>> <span class="num">3 + 7</span>\n<span class="str">10</span>\n>>> <span class="fn">print</span>(<span class="str">"Xin chào"</span>)\nXin chào</div>' +
+          '<p>Có <strong>dấu nhắc &gt;&gt;&gt;</strong>; nhập từng lệnh rồi nhấn <strong>Enter</strong> để thực hiện ngay.</p>' +
+          '<p class="small" style="margin-top:6px">Dùng để tính toán và kiểm tra nhanh các lệnh.</p>' +
+          '</div>' +
+          '<div class="card card-top-teal">' +
+          '<h3>📝 2. Chế độ soạn thảo</h3>' +
+          '<div class="code-box" style="margin:10px 0;font-size:17px"><span class="cm"># Tệp: Bai1.py (chọn File/New File)</span>\n<span class="fn">print</span>(<span class="str">"Xin chào"</span>)\n<span class="fn">print</span>(<span class="num">5 + 2 * 7</span>)</div>' +
+          '<p><strong>Không có &gt;&gt;&gt;</strong>; viết mỗi lệnh trên một dòng, lưu tệp <strong>.py</strong> rồi chọn <strong>Run</strong>.</p>' +
+          '<p class="small" style="margin-top:6px">Dùng để viết các chương trình có nhiều dòng lệnh.</p>' +
+          '</div>' +
+          '</div>' +
+          '<div class="callout teal"><strong>Chú ý:</strong> Ngoài IDLE, có thể soạn bằng trình soạn thảo văn bản hoặc phần mềm như <strong>Wingware, PyCharm, Thonny, Visual Studio…</strong></div>',
+        notes: 'So sánh trực quan Hình 16.2 và 16.3 SGK trang 87–88. Nhấn mạnh chế độ gõ lệnh trực tiếp dùng để tính nhanh, chế độ soạn thảo viết nhiều dòng và lưu tệp .py.'
+      },
+      // 08
+      {
+        title: 'Thảo luận: Đúng sai & So sánh 2 chế độ',
+        part: 'Câu hỏi Mục 2 · SGK trang 88',
+        body:
+          '<div class="rows">' +
+          row('1', '“Dấu nhắc >>> chính là con trỏ soạn thảo chương trình Python.” Đúng hay sai?', 'Nhận xét nhanh dựa trên Hình 16.2 và 16.3.') +
+          row('2', 'Việc thực hiện câu lệnh ở hai chế độ có điểm gì giống nhau, khác nhau?', 'So sánh cách nhập lệnh, chạy lệnh và lưu trữ.') +
+          '</div>' +
+          reveal(
+            '<div class="callout"><strong>1. Sai:</strong> Dấu nhắc <code>&gt;&gt;&gt;</code> chỉ là kí hiệu chờ nhập lệnh ở chế độ gõ lệnh trực tiếp; khi soạn thảo tệp chương trình không có <code>&gt;&gt;&gt;</code>.<br>' +
+            '<strong>2. Giống nhau:</strong> Đều thực hiện câu lệnh Python và in kết quả ở cửa sổ làm việc.<br>' +
+            '<strong>Khác nhau:</strong> Trực tiếp gõ từng lệnh sau <code>&gt;&gt;&gt;</code>, nhấn Enter chạy ngay (hợp tính nhanh); soạn thảo mở bằng <strong>File/New File</strong>, viết nhiều dòng, lưu tệp <code>.py</code> rồi chạy bằng <strong>Run</strong>.</div>',
+            'Mở lời giải chuẩn SGK'
+          ) +
+          '<div class="callout amber" style="margin-top:6px"><strong>Kết luận SGK:</strong> Môi trường lập trình của Python có hai chế độ: chế độ gõ lệnh trực tiếp và chế độ soạn thảo.</div>',
+        notes: 'Cho học sinh trả lời miệng 2 câu hỏi cuối mục 2 trang 88 rồi mới bấm Mở lời giải.'
+      },
+      // 09
+      {
+        title: 'Kiểu dữ liệu tự nhận biết & Phép toán số học',
+        part: '03 · Một số lệnh Python đầu tiên · SGK trang 88–89',
+        body:
+          '<div class="split">' +
+          '<div class="card card-top-blue">' +
+          '<h3>Ví dụ 1: Python tự nhận biết kiểu dữ liệu</h3>' +
+          '<div class="code-box" style="margin-top:10px;font-size:18px">>>> <span class="num">5</span>                  <span class="cm"># số nguyên</span>\n5\n>>> <span class="num">2.6</span>                <span class="cm"># số thực</span>\n2.6\n>>> <span class="str">"học sinh lớp 10"</span>  <span class="cm"># xâu kí tự</span>\n\'học sinh lớp 10\'</div>' +
+          '<p class="small" style="margin-top:10px">Chữ đặt trong cặp nháy đơn hoặc nháy kép là <strong>xâu kí tự</strong>.</p>' +
+          '</div>' +
+          '<div class="card card-top-teal">' +
+          '<h3>Ví dụ 2: Các phép toán với số</h3>' +
+          '<div class="code-box" style="margin-top:10px;font-size:18px">>>> <span class="num">3 + 7</span>       <span class="cm"># 10  (cộng +, trừ -, nhân *)</span>\n>>> <span class="num">5 / 2</span>       <span class="cm"># 2.5 (chia / luôn cho số thực)</span>\n>>> <span class="num">8 / 4</span>       <span class="cm"># 2.0 (vẫn là số thực!)</span>\n>>> <span class="num">10 + 7 // 2</span> <span class="cm"># 13  (chia lấy nguyên //)</span>\n>>> <span class="num">3 ** 2</span>      <span class="cm"># 9   (luỹ thừa **)</span></div>' +
+          '<p class="small" style="margin-top:10px">Python phân biệt rõ <strong>số nguyên</strong> và <strong>số thực</strong>.</p>' +
+          '</div>' +
+          '</div>',
+        notes: 'Chỉ rõ hai điểm học sinh hay nhầm: 5 / 2 = 2.5 và ngay cả 8 / 4 cũng ra 2.0 (số thực), khác với chia lấy nguyên 7 // 2 = 3.'
+      },
+      // 10
+      {
+        title: 'Câu lệnh print() — Đưa dữ liệu ra màn hình',
+        part: '03 · Cú pháp print(v1, v2, ..., vn) · SGK trang 89',
+        body:
+          '<div class="three">' +
+          '<div class="card card-top-gold"><h3>Có dấu nháy</h3><div class="code-box" style="font-size:17px"><span class="fn">print</span>(<span class="str">"3 + 7"</span>)\n<span class="cm"># In nguyên văn:</span>\n3 + 7</div><p class="small" style="margin-top:8px">Python coi là xâu kí tự, không tính toán.</p></div>' +
+          '<div class="card card-top-teal"><h3>Không dấu nháy</h3><div class="code-box" style="font-size:17px"><span class="fn">print</span>(<span class="num">3 + 7</span>)\n<span class="cm"># Tính rồi in:</span>\n10</div><p class="small" style="margin-top:8px">Tính giá trị biểu thức rồi mới in ra.</p></div>' +
+          '<div class="card card-top-blue"><h3>Nhiều giá trị</h3><div class="code-box" style="font-size:17px"><span class="fn">print</span>(<span class="str">"3 + 7 ="</span>, <span class="num">3+7</span>)\n<span class="cm"># Cách bởi dấu cách:</span>\n3 + 7 = 10</div><p class="small" style="margin-top:8px">In trên một dòng, có dấu cách giữa các dữ liệu.</p></div>' +
+          '</div>' +
+          '<div class="code-box" style="font-size:18px">>>> <span class="fn">print</span>(<span class="num">10</span>, <span class="num">3.4 + 4.1</span>, <span class="str">"hoà bình"</span>)\n10 7.5 hoà bình</div>' +
+          '<div class="callout amber"><strong>Ghi nhớ SGK:</strong> Lệnh <code>print()</code> có chức năng in dữ liệu ra màn hình, có thể in ra một hoặc nhiều giá trị đồng thời.</div>',
+        notes: 'Lấy đúng Ví dụ 3 SGK trang 89. Nhấn mạnh mặc định nhiều giá trị được in trên cùng một dòng và ngăn cách bằng một dấu cách.'
+      },
+      // 11
+      {
+        title: 'Phòng thí nghiệm IDLE · Chạy thử ngay trên lớp',
+        part: 'Lab 2 · Mô phỏng 2 chế độ của Python IDLE',
+        theme: 'dark',
+        body:
+          '<div class="idle-wrap">' +
+          '<div class="idle-bar">' +
+          '<div class="lab-tabs">' +
+          '<button class="tab-btn active" id="tab-direct">⚡ Chế độ gõ lệnh trực tiếp (&gt;&gt;&gt;)</button>' +
+          '<button class="tab-btn" id="tab-editor">📝 Chế độ soạn thảo (Bai1.py)</button>' +
+          '</div>' +
+          '<button class="btn-chip" id="idle-clear">🧹 Xoá màn hình</button>' +
+          '</div>' +
+          '<div id="pane-direct" style="display:flex;flex-direction:column;gap:10px;flex:1;min-height:0">' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+          '<button class="btn-chip" data-sample="5">5</button>' +
+          '<button class="btn-chip" data-sample="2.6">2.6</button>' +
+          '<button class="btn-chip" data-sample="&quot;học sinh lớp 10&quot;">"học sinh lớp 10"</button>' +
+          '<button class="btn-chip" data-sample="5 / 2">5 / 2</button>' +
+          '<button class="btn-chip" data-sample="10 + 7 // 2">10 + 7 // 2</button>' +
+          '<button class="btn-chip" data-sample="print(&quot;3 + 7 =&quot;, 3 + 7)">print("3 + 7 =", 3 + 7)</button>' +
+          '<button class="btn-chip" data-sample="print(&quot;13 + 10*3//2 - 3**2 =&quot;, 13 + 10*3//2 - 3**2)">Câu 2 tr.89</button>' +
+          '<button class="btn-chip" data-sample="3 + * 5">3 + * 5 (lỗi)</button>' +
+          '</div>' +
+          '<div class="idle-shell">' +
+          '<div class="idle-log" id="shell-log">Python 3.x IDLE (Mô phỏng ngoại tuyến) — bấm nút mẫu hoặc gõ lệnh bên dưới rồi nhấn Enter.\n</div>' +
+          '<div class="idle-input-row">' +
+          '<span>&gt;&gt;&gt;</span>' +
+          '<input class="idle-input" id="shell-input" type="text" placeholder="Nhập lệnh Python, ví dụ: print(&quot;Xin chào&quot;, 10 + 6)" autocomplete="off">' +
+          '<button class="btn-primary" id="shell-run">Enter ↵</button>' +
+          '</div>' +
+          '</div>' +
+          '</div>' +
+          '<div id="pane-editor" style="display:none;grid-template-columns:1.1fr 0.9fr;gap:14px;flex:1;min-height:0">' +
+          '<div style="display:flex;flex-direction:column;gap:8px;min-height:0">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center">' +
+          '<span class="small" id="file-label" style="font-weight:700;color:#86efac">📄 Bai1.py</span>' +
+          '<div style="display:flex;gap:8px">' +
+          '<button class="btn-chip" id="btn-save">💾 Lưu (Ctrl+S)</button>' +
+          '<button class="btn-primary" id="btn-run-f5">▶ Run Module (F5)</button>' +
+          '</div>' +
+          '</div>' +
+          '<textarea class="editor-area" id="py-editor"># Chương trình đầu tiên\nprint("Xin chào!")\nprint("Bạn Hoa năm nay", 2026 - 2010, "tuổi.")</textarea>' +
+          '</div>' +
+          '<div class="idle-shell">' +
+          '<span class="small" style="font-weight:700;color:#38bdf8">🖥️ Kết quả chạy Bai1.py</span>' +
+          '<div class="idle-log" id="editor-log">Nhấn "Run Module (F5)" để thực hiện toàn bộ tệp Bai1.py…</div>' +
+          '</div>' +
+          '</div>' +
+          '</div>',
+        notes: 'Hoạt động trọng tâm trên lớp: bấm thử các nút mẫu ở Chế độ trực tiếp (nhất là 5 / 2, 10 + 7 // 2, Câu 2 tr.89, 3 + * 5), rồi chuyển sang tab Chế độ soạn thảo bấm Lưu và Run Module (F5).'
+      },
+      // 12
+      {
+        title: 'Thực hành: 6 bước tạo và chạy Bai1.py',
+        part: 'Thực hành · SGK trang 89–90',
+        body:
+          '<div class="steps-grid">' +
+          '<div class="step-card"><span class="step-num">Bước 1</span><h3>Khởi động Python</h3><p>Nháy đúp chuột vào biểu tượng <strong>IDLE</strong> của Python.</p></div>' +
+          '<div class="step-card"><span class="step-num">Bước 2</span><h3>Mở soạn thảo</h3><p>Chọn bảng chọn <strong>File / New File</strong> (hoặc <strong>File / New</strong>).</p></div>' +
+          '<div class="step-card"><span class="step-num">Bước 3</span><h3>Nhập chương trình</h3><p>Gõ:<br><code># Chương trình đầu tiên</code><br><code>print("Xin chào!")</code></p></div>' +
+          '<div class="step-card"><span class="step-num">Bước 4</span><h3>Lưu tệp .py</h3><p>Chọn <strong>File / Save</strong> hoặc nhấn <strong>Ctrl + S</strong>, đặt tên <code>Bai1.py</code>.</p></div>' +
+          '<div class="step-card"><span class="step-num">Bước 5</span><h3>Chạy chương trình</h3><p>Chọn <strong>Run / Run Module</strong> hoặc nhấn phím <strong>F5</strong>.</p></div>' +
+          '<div class="step-card"><span class="step-num">Bước 6</span><h3>Kết thúc phiên</h3><p>Nháy nút <strong>X</strong> đóng cửa sổ hoặc gõ <code>quit()</code> / <code>exit()</code> rồi nhấn Enter.</p></div>' +
+          '</div>' +
+          '<div class="callout teal"><strong>Lưu ý kí hiệu #:</strong> Kí hiệu <code>#</code> đánh dấu vị trí bắt đầu dòng <strong>chú thích</strong> của Python — trình dịch bỏ qua phần này khi chạy.</div>',
+        notes: 'Nếu phòng máy thực hành ngay tại lớp, giữ slide này trên màn chiếu để học sinh làm theo đúng 6 bước SGK trang 89–90.'
+      },
+      // 13
+      {
+        title: 'Luyện tập: Tính biểu thức & Soi lỗi cú pháp',
+        part: 'Luyện tập · SGK trang 89–90',
+        body:
+          '<div class="split">' +
+          '<div>' +
+          '<p class="small" style="font-weight:700;color:var(--blue);margin-bottom:6px">BÀI 1 · TÍNH NHANH (CÂU 2 TR. 89)</p>' +
+          '<div class="code-box" style="font-size:17px;margin-bottom:12px"><span class="fn">print</span>(<span class="str">"KQ ="</span>, <span class="num">13 + 10*3//2 - 3**2</span>)</div>' +
+          '<div class="options" style="grid-template-columns:1fr;gap:10px" id="lab3-quiz">' +
+          '<button class="option" data-l3="0"><span class="letter">A</span><span>KQ = 19</span></button>' +
+          '<button class="option" data-l3="1"><span class="letter">B</span><span>KQ = 22</span></button>' +
+          '<button class="option" data-l3="2"><span class="letter">C</span><span>KQ = 25</span></button>' +
+          '</div>' +
+          '<div class="feedback" id="lab3-fb" style="margin-top:10px;min-height:54px"></div>' +
+          '</div>' +
+          '<div style="display:flex;flex-direction:column;gap:12px">' +
+          '<p class="small" style="font-weight:700;color:var(--blue)">BÀI 2 · CÁC LỆNH SAU CÓ LỖI KHÔNG? (BÀI 2 TR. 90)</p>' +
+          '<div class="card card-top-gold">' +
+          '<div class="code-box" style="font-size:17px">>>> <span class="num">3 + * 5</span></div>' +
+          '<div style="margin-top:10px">' + reveal('<p class="small"><strong>Có lỗi (SyntaxError):</strong> Đặt hai toán tử <code>+</code> và <code>*</code> liền nhau sai cú pháp (nếu muốn cộng/nhân cần viết rõ biểu thức, vd <code>3 + 5</code> hoặc <code>3 * 5</code>).</p>', 'Soi lỗi lệnh 1') + '</div>' +
+          '</div>' +
+          '<div class="card card-top-gold">' +
+          '<div class="code-box" style="font-size:15.5px">>>> <span class="str">"Bạn là học sinh, bạn tên là "</span>Nguyễn Việt Anh<span class="str">""</span></div>' +
+          '<div style="margin-top:10px">' + reveal('<p class="small"><strong>Có lỗi (SyntaxError):</strong> Dùng dấu nháy kép <code>"</code> bên trong xâu đang bọc bằng nháy kép <code>"..."</code>. Cách sửa: bọc ngoài bằng nháy đơn <code>\'...\'</code> hoặc dùng <code>\\"</code>.</p>', 'Soi lỗi lệnh 2') + '</div>' +
+          '</div>' +
+          '</div>' +
+          '</div>',
+        notes: 'Học sinh hay quên quy tắc ưu tiên 3**2 = 9, rồi 10*3 = 30, 30//2 = 15, cuối cùng 13 + 15 - 9 = 19. Bấm 2 thẻ bên phải để phân tích lỗi Bài tập 2 trang 90.'
+      },
+      // 14
+      {
+        title: 'Vận dụng nhóm · Viết lệnh in & xâu nhiều dòng',
+        part: 'Luyện tập & Vận dụng · SGK trang 90 (3 phút)',
+        body:
+          '<div class="split">' +
+          '<div class="rows">' +
+          row('1', 'In biểu thức (Bài 3a tr. 90)', 'Viết lệnh in ra màn hình: 1 × 3 × 5 × 7 = 105.') +
+          row('2', 'In lời giới thiệu (Bài 3b tr. 90)', 'Viết lệnh in ra: Bạn Hoa năm nay 16 tuổi.') +
+          row('3', 'Xâu nhiều dòng (Vận dụng 1 tr. 90)', 'Dùng cặp ba dấu nháy kép """...""" để in 4 câu thơ xuống dòng giữ nguyên khổ thơ.') +
+          '</div>' +
+          '<div style="display:flex;flex-direction:column;gap:14px">' +
+          '<div class="card card-top-blue">' +
+          '<h3>⏱️ Đồng hồ hoạt động nhóm</h3>' +
+          '<div class="timer-line">' +
+          '<span id="timer" role="timer" aria-label="Thời gian thảo luận">03:00</span>' +
+          '<button id="timer-toggle">Bắt đầu 3 phút</button>' +
+          '<button id="timer-reset">Đặt lại</button>' +
+          '</div>' +
+          '</div>' +
+          reveal(
+            '<div class="code-box" style="font-size:15.5px"><span class="fn">print</span>(<span class="str">"1 x 3 x 5 x 7 ="</span>, <span class="num">1*3*5*7</span>, <span class="str">"."</span>)\n' +
+            '<span class="fn">print</span>(<span class="str">"Bạn Hoa năm nay"</span>, <span class="num">2026 - 2010</span>, <span class="str">"tuổi."</span>)\n' +
+            '<span class="fn">print</span>(<span class="str">"""Không có việc gì khó\nChỉ sợ lòng không bền"""</span>)</div>',
+            'Mở gợi ý lời giải'
+          ) +
+          '</div>' +
+          '</div>',
+        notes: 'Chia nhóm đôi hoặc nhóm 4 trong 3 phút, có thể cho học sinh quay lại Slide 11 gõ kiểm chứng ngay trên máy chiếu.'
+      },
+      // 15
+      {
+        title: 'Đúng hay sai? Tổng hợp cuối bài',
+        part: 'Kiểm tra nhanh 4 nhận định',
+        body:
+          '<div style="display:flex;flex-direction:column;gap:12px" id="tf-list">' +
+          '<div class="tf-item" data-ans="true"><p><strong>a)</strong> Hợp ngữ dùng từ viết tắt tiếng Anh nên vẫn khó viết, khó đọc hơn ngôn ngữ lập trình bậc cao.</p><div class="tf-btns"><button class="tf-btn" data-pick="true">Đúng</button><button class="tf-btn" data-pick="false">Sai</button></div></div>' +
+          '<div class="tf-item" data-ans="false"><p><strong>b)</strong> Cửa sổ chế độ soạn thảo chương trình (<code>File/New File</code>) luôn tự động đặt sẵn dấu nhắc <code>&gt;&gt;&gt;</code> ở đầu mỗi dòng.</p><div class="tf-btns"><button class="tf-btn" data-pick="true">Đúng</button><button class="tf-btn" data-pick="false">Sai</button></div></div>' +
+          '<div class="tf-item" data-ans="true"><p><strong>c)</strong> Lệnh <code>print("5 + 3 =", 5 + 3)</code> in trên cùng một dòng kết quả: <code>5 + 3 = 8</code>.</p><div class="tf-btns"><button class="tf-btn" data-pick="true">Đúng</button><button class="tf-btn" data-pick="false">Sai</button></div></div>' +
+          '<div class="tf-item" data-ans="false"><p><strong>d)</strong> Dòng bắt đầu bằng kí hiệu <code>#</code> là câu lệnh dùng để thoát khỏi phần mềm Python.</p><div class="tf-btns"><button class="tf-btn" data-pick="true">Đúng</button><button class="tf-btn" data-pick="false">Sai</button></div></div>' +
+          '</div>' +
+          '<div class="callout teal" id="tf-summary" style="min-height:60px">Bấm chọn <strong>Đúng</strong> hoặc <strong>Sai</strong> ở từng dòng để xem giải thích ngay.</div>',
+        notes: 'Đáp án: a) Đúng · b) Sai (chỉ chế độ gõ lệnh trực tiếp mới có >>>) · c) Đúng · d) Sai (# là chú thích; thoát bằng quit() hoặc exit()).'
+      },
+      // 16
+      {
+        title: 'Ghi nhớ nhanh Bài 16',
+        part: 'Tổng kết bài học',
+        theme: 'dark',
+        body:
+          '<div class="rows">' +
+          row('01', 'Ngôn ngữ lập trình bậc cao & Python', 'Câu lệnh gần ngôn ngữ tự nhiên; cần chương trình dịch chuyển sang ngôn ngữ máy. Python đơn giản, mã nguồn mở, phổ biến trong nghiên cứu và giáo dục.') +
+          row('02', 'Hai chế độ làm việc của IDLE', 'Gõ lệnh trực tiếp (dấu nhắc >>>, Enter chạy ngay) và Soạn thảo (File/New File, viết nhiều dòng, lưu .py).') +
+          row('03', 'Kiểu dữ liệu, phép toán & print()', 'Python tự nhận biết số nguyên, số thực, xâu kí tự; phép / luôn cho số thực; print(v1, v2, ...) in một hoặc nhiều giá trị.') +
+          row('04', 'Thực hành tệp .py', 'Chú thích bằng #, lưu Ctrl + S, chạy Run/Run Module (F5), kết thúc phiên bằng nút X hoặc quit() / exit().') +
+          '</div>' +
+          '<p class="lead gold" style="margin-top:10px">Tiếp theo: Vào mục Trắc nghiệm (15 câu) và Đúng/Sai (4 câu) trên web để luyện tập!</p>',
+        notes: 'Chốt toàn bài và hướng dẫn học sinh chuyển sang chế độ luyện tập Trắc nghiệm + Đúng/Sai của Bài 16 trên hệ thống.'
+      }
+    ];
+
+    const deck = document.getElementById('deck');
+    slides.forEach((s, i) => {
+      const section = document.createElement('section');
+      section.className = 'slide ' + (s.theme || '');
+      section.id = 'slide-' + (i + 1);
+      section.setAttribute('aria-label', (i + 1) + '. ' + s.title);
+      section.setAttribute('aria-hidden', 'true');
+      section.inert = true;
+
+      const heading = i === 0 ? '' : '<h2>' + s.title + '</h2>';
+      let body = s.body || '';
+      if (s.quiz) {
+        const q = s.quiz;
+        body =
+          '<p class="lead">' + q.q + '</p>' +
+          '<div class="options">' +
+          q.options.map((o, j) =>
+            '<button class="option" data-option="' + j + '" aria-pressed="false">' +
+            '<span class="letter">' + String.fromCharCode(65 + j) + '</span><span>' + o + '</span></button>'
+          ).join('') +
+          '</div>' +
+          '<div class="feedback" role="status" aria-live="polite"></div>';
+      }
+
+      section.innerHTML =
+        '<p class="eyebrow">' + s.part + '</p>' +
+        heading +
+        '<div class="content">' + body + '</div>' +
+        '<span class="number">' + String(i + 1).padStart(2, '0') + '</span>';
+
+      if (i === 0) section.querySelector('.content').style.justifyContent = 'flex-start';
+
+      section.querySelectorAll('[data-reveal]').forEach((b) =>
+        b.addEventListener('click', () => {
+          const ans = b.nextElementSibling;
+          ans.classList.toggle('shown');
+          const shown = ans.classList.contains('shown');
+          b.setAttribute('aria-expanded', String(shown));
+          b.textContent = shown ? 'Ẩn gợi ý' : b.dataset.origLabel || 'Ẩn/Hiện';
+          updateReveal();
+        })
+      );
+      section.querySelectorAll('[data-reveal]').forEach((b) => { b.dataset.origLabel = b.textContent; });
+
+      section.querySelectorAll('[data-option]').forEach((b) =>
+        b.addEventListener('click', () => {
+          const selected = Number(b.dataset.option);
+          const q = s.quiz;
+          section.querySelectorAll('[data-option]').forEach((x) => {
+            const j = Number(x.dataset.option);
+            x.classList.toggle('correct', j === q.answer);
+            x.classList.toggle('wrong', j === selected && j !== q.answer);
+            x.setAttribute('aria-pressed', String(j === selected));
+          });
+          section.querySelector('.feedback').textContent =
+            (selected === q.answer ? 'Chính xác! ' : 'Chưa đúng (đáp án ' + String.fromCharCode(65 + q.answer) + '). ') + q.explain;
+        })
+      );
+
+      deck.appendChild(section);
+
+      const toc = document.createElement('button');
+      toc.textContent = String(i + 1).padStart(2, '0') + '  ' + s.title;
+      toc.addEventListener('click', () => {
+        go(i);
+        document.getElementById('toc-dialog').close();
+      });
+      document.getElementById('toc-list').appendChild(toc);
+    });
+
+    // Lab 1: Compiler simulation
+    const runCompilerBtn = document.getElementById('run-compiler');
+    if (runCompilerBtn) {
+      runCompilerBtn.addEventListener('click', () => {
+        const src = document.getElementById('c-src');
+        const trans = document.getElementById('c-trans');
+        const cpu = document.getElementById('c-cpu');
+        const status = document.getElementById('c-status');
+        const out = document.getElementById('c-out');
+        src.classList.add('lit');
+        trans.classList.remove('lit');
+        cpu.classList.remove('lit');
+        status.textContent = 'Đang dịch sang mã máy…';
+        out.textContent = 'Màn hình: —';
+        setTimeout(() => {
+          trans.classList.add('lit');
+          status.textContent = 'Đã dịch xong!';
+        }, 350);
+        setTimeout(() => {
+          cpu.classList.add('lit');
+          out.textContent = 'Màn hình: Xin chào!';
+        }, 750);
+      });
+    }
+
+    // Lab 2: Python IDLE 2-mode simulator
+    const tabDirect = document.getElementById('tab-direct');
+    const tabEditor = document.getElementById('tab-editor');
+    const paneDirect = document.getElementById('pane-direct');
+    const paneEditor = document.getElementById('pane-editor');
+    const shellLog = document.getElementById('shell-log');
+    const shellInput = document.getElementById('shell-input');
+    const editorArea = document.getElementById('py-editor');
+    const editorLog = document.getElementById('editor-log');
+    const fileLabel = document.getElementById('file-label');
+
+    tabDirect.addEventListener('click', () => {
+      tabDirect.classList.add('active');
+      tabEditor.classList.remove('active');
+      paneDirect.style.display = 'flex';
+      paneEditor.style.display = 'none';
+    });
+    tabEditor.addEventListener('click', () => {
+      tabEditor.classList.add('active');
+      tabDirect.classList.remove('active');
+      paneDirect.style.display = 'none';
+      paneEditor.style.display = 'grid';
+    });
+
+    function execDirectCommand(cmd) {
+      const text = cmd.trim();
+      if (!text) return;
+      shellLog.textContent += '>>> ' + text + '\n';
+      try {
+        const res = runPyStatement(text, true);
+        if (res.output) {
+          const typeTag =
+            res.kind === 'int' ? '  (kiểu số nguyên)' :
+            res.kind === 'float' ? '  (kiểu số thực)' :
+            res.kind === 'str' ? '  (kiểu xâu kí tự)' : '';
+          shellLog.textContent += res.output + typeTag + '\n';
+        }
+      } catch (err) {
+        shellLog.textContent += String(err.message || err) + '\n';
+      }
+      shellLog.scrollTop = shellLog.scrollHeight;
+    }
+
+    document.querySelectorAll('[data-sample]').forEach((btn) => {
+      btn.addEventListener('click', () => execDirectCommand(btn.dataset.sample));
+    });
+    document.getElementById('shell-run').addEventListener('click', () => {
+      execDirectCommand(shellInput.value);
+      shellInput.value = '';
+      shellInput.focus();
+    });
+    shellInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        execDirectCommand(shellInput.value);
+        shellInput.value = '';
+      }
+    });
+    document.getElementById('idle-clear').addEventListener('click', () => {
+      shellLog.textContent = '';
+      editorLog.textContent = 'Đã xoá kết quả.';
+    });
+
+    function runEditorScript() {
+      fileLabel.textContent = '📄 Bai1.py (đã lưu)';
+      try {
+        const lines = runPyScript(editorArea.value);
+        editorLog.textContent = '=== RESTART: Bai1.py ===\n' + (lines.length ? lines.join('\n') : '(Chạy xong — không có dữ liệu in ra)');
+      } catch (err) {
+        editorLog.textContent = '=== RESTART: Bai1.py ===\n' + String(err.message || err);
+      }
+    }
+    document.getElementById('btn-save').addEventListener('click', () => {
+      fileLabel.textContent = '📄 Bai1.py (đã lưu ✓)';
+    });
+    document.getElementById('btn-run-f5').addEventListener('click', runEditorScript);
+
+    // Lab 3 quiz on Slide 13
+    const lab3Quiz = document.getElementById('lab3-quiz');
+    const lab3Fb = document.getElementById('lab3-fb');
+    lab3Quiz.querySelectorAll('[data-l3]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const pick = Number(btn.dataset.l3);
+        lab3Quiz.querySelectorAll('[data-l3]').forEach((b) => {
+          const j = Number(b.dataset.l3);
+          b.classList.toggle('correct', j === 0);
+          b.classList.toggle('wrong', j === pick && j !== 0);
+        });
+        lab3Fb.textContent =
+          (pick === 0 ? 'Chính xác! ' : 'Chưa đúng (đáp án A). ') +
+          'Thứ tự tính: 3**2 = 9; 10*3 = 30; 30//2 = 15; cuối cùng 13 + 15 - 9 = 19.';
+      });
+    });
+
+    // Slide 15 TF quick check
+    const tfSummary = document.getElementById('tf-summary');
+    const tfExplains = [
+      'a) Đúng — Hợp ngữ dùng từ viết tắt tiếng Anh, không thuận tiện bằng ngôn ngữ bậc cao.',
+      'b) Sai — Dấu nhắc >>> chỉ có ở chế độ gõ lệnh trực tiếp; cửa sổ soạn thảo không có >>>.',
+      'c) Đúng — print() in nhiều giá trị trên một dòng, cách nhau bởi dấu cách.',
+      'd) Sai — Kí hiệu # bắt đầu dòng chú thích; lệnh thoát là quit() hoặc exit().'
+    ];
+    document.querySelectorAll('#tf-list .tf-item').forEach((item, idx) => {
+      const correctVal = item.dataset.ans;
+      item.querySelectorAll('[data-pick]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          item.querySelectorAll('[data-pick]').forEach((b) => {
+            b.classList.remove('picked-right', 'picked-wrong');
+          });
+          const ok = btn.dataset.pick === correctVal;
+          btn.classList.add(ok ? 'picked-right' : 'picked-wrong');
+          tfSummary.textContent = (ok ? 'Chính xác! ' : 'Chưa đúng! ') + tfExplains[idx];
+        });
+      });
+    });
+
+    // Deck navigation
+    const sections = Array.from(deck.children);
+    let current = 0;
+
+    function fit() {
+      const scale = Math.min(window.innerWidth / 1280, document.getElementById('viewport').clientHeight / 720);
+      document.documentElement.style.setProperty('--scale', String(scale));
+    }
+    function hashIndex() {
+      const m = location.hash.match(/^#slide-(\d+)$/);
+      return m ? Math.min(slides.length - 1, Math.max(0, Number(m[1]) - 1)) : 0;
+    }
+    function updateReveal() {
+      document.getElementById('reveal').disabled = !sections[current].querySelector('.answer:not(.shown)');
+    }
+    function go(i, writeHash = true) {
+      current = Math.max(0, Math.min(i, slides.length - 1));
+      sections.forEach((s, j) => {
+        s.classList.toggle('active', j === current);
+        s.setAttribute('aria-hidden', String(j !== current));
+        s.inert = j !== current;
+      });
+      document.getElementById('counter').textContent = (current + 1) + ' / ' + slides.length;
+      document.getElementById('progress').style.width = (((current + 1) / slides.length) * 100) + '%';
+      document.getElementById('prev').disabled = current === 0;
+      document.getElementById('next').disabled = current === slides.length - 1;
+      Array.from(document.getElementById('toc-list').children).forEach((b, j) =>
+        b.setAttribute('aria-current', String(j === current))
+      );
+      document.getElementById('notes-panel').textContent = slides[current].notes;
+      document.getElementById('notes-title').textContent = 'Trang ' + (current + 1) + ' · ' + slides[current].title;
+      updateReveal();
+      if (writeHash) history.replaceState(null, '', '#slide-' + (current + 1));
+    }
+    function revealNext() {
+      const a = sections[current].querySelector('.answer:not(.shown)');
+      if (a) {
+        a.classList.add('shown');
+        a.previousElementSibling.setAttribute('aria-expanded', 'true');
+        a.previousElementSibling.textContent = 'Ẩn gợi ý';
+        updateReveal();
+        return true;
+      }
+      return false;
+    }
+    function openDialog(id) {
+      const d = document.getElementById(id);
+      if (!d.open) d.showModal();
+    }
+    async function fullscreen() {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await document.documentElement.requestFullscreen();
+      } catch (e) {
+        document.getElementById('fullscreen').textContent = 'Dùng F11';
+      }
+    }
+
+    document.getElementById('prev').onclick = () => go(current - 1);
+    document.getElementById('next').onclick = () => go(current + 1);
+    document.getElementById('reveal').onclick = revealNext;
+    document.getElementById('toc-open').onclick = () => openDialog('toc-dialog');
+    document.getElementById('notes-open').onclick = () => openDialog('notes-dialog');
+    document.getElementById('fullscreen').onclick = fullscreen;
+    document.querySelectorAll('[data-close]').forEach((b) => (b.onclick = () => b.closest('dialog').close()));
+    document.querySelectorAll('dialog').forEach((d) =>
+      d.addEventListener('click', (e) => {
+        if (e.target === d) {
+          const r = d.getBoundingClientRect();
+          if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
+        }
+      })
+    );
+
+    document.addEventListener('keydown', (e) => {
+      if (document.querySelector('dialog[open]') || e.target.closest('textarea,input,select') || e.ctrlKey || e.metaKey || e.altKey) return;
+      const k = e.key.toLowerCase();
+      if ((k === ' ' || k === 'enter') && e.target.closest('button,a')) return;
+      if (['arrowright', 'pagedown', 'arrowleft', 'pageup', ' ', 'arrowdown', 'home', 'end', 'm', 'n', 'f'].includes(k)) {
+        e.preventDefault();
+      }
+      if (k === 'arrowright' || k === 'pagedown') go(current + 1);
+      if (k === 'arrowleft' || k === 'pageup') go(current - 1);
+      if (k === ' ' || k === 'arrowdown') { if (!revealNext()) go(current + 1); }
+      if (k === 'home') go(0);
+      if (k === 'end') go(slides.length - 1);
+      if (k === 'm') openDialog('toc-dialog');
+      if (k === 'n') openDialog('notes-dialog');
+      if (k === 'f') fullscreen();
+    });
+
+    // Countdown timer on Slide 14
+    let remaining = 180;
+    let timerId = null;
+    let deadline = 0;
+    const timerButton = document.getElementById('timer-toggle');
+    const timerDisplay = document.getElementById('timer');
+    function drawTime() {
+      timerDisplay.textContent = String(Math.floor(remaining / 60)).padStart(2, '0') + ':' + String(remaining % 60).padStart(2, '0');
+    }
+    function pauseTimer() {
+      if (timerId !== null) { clearInterval(timerId); timerId = null; }
+      timerButton.textContent = remaining > 0 ? 'Tiếp tục' : 'Hết giờ';
+    }
+    timerButton.onclick = () => {
+      if (timerId !== null) {
+        remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+        pauseTimer();
+        drawTime();
+        return;
+      }
+      if (remaining === 0) return;
+      deadline = Date.now() + remaining * 1000;
+      timerButton.textContent = 'Tạm dừng';
+      timerId = setInterval(() => {
+        remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+        drawTime();
+        if (remaining === 0) pauseTimer();
+      }, 200);
+    };
+    document.getElementById('timer-reset').onclick = () => {
+      pauseTimer();
+      remaining = 180;
+      drawTime();
+      timerButton.textContent = 'Bắt đầu 3 phút';
+    };
+
+    window.addEventListener('resize', fit);
+    window.addEventListener('hashchange', () => go(hashIndex(), false));
+    go(hashIndex(), false);
+    fit();
+  </script>
+</body>
+</html>
