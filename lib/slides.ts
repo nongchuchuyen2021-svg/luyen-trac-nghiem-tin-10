@@ -7,6 +7,7 @@ const SLIDE_MAP: Record<string, string> = {
   "bai-11": "/bai-11-trinh-chieu.html",
   "bai-12": "/bai-12-trinh-chieu.html",
   "bai-13": "/bai-13-trinh-chieu.html",
+  "bai-16": "/bai-16-trinh-chieu.html",
 };
 
 export function getSlideUrl(lessonId: string): string | null {
