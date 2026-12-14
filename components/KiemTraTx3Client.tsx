@@ -96,7 +96,7 @@ export default function KiemTraTx3Client() {
       const remaining = soGiayTx2ConLai(hetGioLucRef.current);
       setGiayConLai(remaining);
       if (!hidden || remaining === 0) return;
-      const boDe = tronDe(deHienTaiRef.current.map((q) => q.id));
+      const boDe = tronDe();
       deHienTaiRef.current = boDe;
       setDe(boDe);
       setDapAnDaChon(new Array(boDe.length).fill(null));
