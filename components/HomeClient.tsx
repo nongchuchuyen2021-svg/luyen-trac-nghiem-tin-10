@@ -132,6 +132,11 @@ export default function HomeClient({ counts }: { counts: Record<string, LessonCo
           </Link>
         </div>
 
+        <Link href="/kiem-tra/thuong-xuyen-3" className="mt-4 flex items-center justify-between gap-4 rounded-2xl border-2 border-mint/30 bg-white p-5 shadow-card transition hover:border-mint sm:p-6">
+          <div><p className="font-display text-lg font-bold text-ink">📝 Kiểm tra thường xuyên 3 — Bài 17, 18, 19</p><p className="mt-1 text-sm text-ink-soft">15 câu · 16 phút · Tự động chấm điểm và lưu kết quả vào Google Sheets</p></div>
+          <span className="shrink-0 rounded-full bg-mint-deep px-4 py-2 text-sm font-semibold text-white">Vào làm →</span>
+        </Link>
+
         {/* 2 BANNER TÍNH NĂNG ĐỘT PHÁ SO VỚI TIN 12 */}
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
           {/* BANNER 1: PHÒNG KIỂM TRA ĐỊNH KỲ */}

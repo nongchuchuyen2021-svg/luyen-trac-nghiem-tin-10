@@ -221,6 +221,11 @@ export default function KiemTraClient() {
             </div>
           </div>
 
+          <div className="mt-3 flex flex-col gap-3 rounded-2xl border-2 border-mint/30 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+            <div><h3 className="font-display text-base font-bold text-ink">Kiểm tra thường xuyên 3 · Bài 17, 18, 19</h3><p className="mt-1 text-xs text-ink-soft">15 câu · 16 phút · Tự động chấm điểm và lưu Google Sheets</p></div>
+            <Link href="/kiem-tra/thuong-xuyen-3" className="shrink-0 rounded-xl bg-mint-deep px-4 py-2.5 text-center font-display text-xs font-bold text-white">Vào làm đề →</Link>
+          </div>
+
           {/* Chọn Loại kiểm tra */}
           <div className="mt-6 rounded-2xl border border-ink/10 bg-white p-6 shadow-card">
             <label className="block text-xs font-bold uppercase tracking-wider text-ink-soft">
