@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { DE_KIEM_TRA_TX3, taoDeNgauNhienTx3 } from "@/data/de-kiem-tra/thuong-xuyen-3";
+import { DE_KIEM_TRA_TX3, taoDeNgauNhienTx3, TX3_BANK_SIZE } from "@/data/de-kiem-tra/thuong-xuyen-3";
 import type { Question } from "@/lib/types";
 import { tronPhuongAn } from "@/lib/tron-phuong-an";
 import { soGiayTx2ConLai, theoDoiTabTx2 } from "@/lib/tx2-visibility";
@@ -308,7 +308,7 @@ export default function KiemTraTx3Client() {
             <div className="mt-3.5 grid grid-cols-2 gap-2 border-t border-ink/5 pt-3 sm:grid-cols-4 font-mono text-[11px]">
               <div className="rounded-xl bg-white/80 p-2 border border-ink/5 text-center">
                 <span className="text-grape font-bold">✓ Bốc ngẫu nhiên</span>
-                <p className="text-[10px] text-ink-soft">Kho 36 câu</p>
+                <p className="text-[10px] text-ink-soft">Kho {TX3_BANK_SIZE} câu</p>
               </div>
               <div className="rounded-xl bg-white/80 p-2 border border-ink/5 text-center">
                 <span className="text-grape font-bold">✓ Đảo câu hỏi</span>

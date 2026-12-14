@@ -14,6 +14,11 @@ export interface DeKiemTraThuongXuyen {
 
 export const TX3_LESSON_IDS = ["bai-17", "bai-18", "bai-19"] as const;
 
+export const TX3_BANK_SIZE = TX3_LESSON_IDS.reduce(
+  (total, id) => total + (QUESTION_BANK[id]?.length ?? 0),
+  0,
+);
+
 function tron<T>(items: T[]): T[] {
   const result = [...items];
   for (let i = result.length - 1; i > 0; i--) {

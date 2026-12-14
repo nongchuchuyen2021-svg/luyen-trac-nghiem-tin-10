@@ -25,7 +25,6 @@ const questions: Question[] = [
   {
     id: "b18-03",
     q: "Muốn nhập một số nguyên từ bàn phím vào biến n, cách viết đúng là:",
-    code: "?",
     options: [
       'n = input(int("Nhập n: "))',
       'n = number(input("Nhập n: "))',
