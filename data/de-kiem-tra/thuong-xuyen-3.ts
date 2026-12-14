@@ -1,5 +1,7 @@
 import type { Question } from "@/lib/types";
+import type { TFQuestion } from "@/lib/types";
 import { QUESTION_BANK } from "@/lib/questions";
+import { EXTRA_BANK } from "@/lib/extras";
 
 export interface DeKiemTraThuongXuyen {
   id: string;
@@ -13,11 +15,27 @@ export interface DeKiemTraThuongXuyen {
 }
 
 export const TX3_LESSON_IDS = ["bai-17", "bai-18", "bai-19"] as const;
+export const TX3_MCQ_PER_LESSON = 4;
+export const TX3_TF_PER_LESSON = 1;
+export const TX3_MCQ_COUNT = TX3_LESSON_IDS.length * TX3_MCQ_PER_LESSON;
+export const TX3_TF_COUNT = TX3_LESSON_IDS.length * TX3_TF_PER_LESSON;
+export const TX3_TOTAL_QUESTIONS = TX3_MCQ_COUNT + TX3_TF_COUNT;
+export const TX3_ASSESSMENT_ITEMS = TX3_MCQ_COUNT + TX3_TF_COUNT * 4;
+export const TX3_MCQ_POINTS = 7;
+export const TX3_TF_POINTS = 3;
 
-export const TX3_BANK_SIZE = TX3_LESSON_IDS.reduce(
+export const TX3_MCQ_BANK_SIZE = TX3_LESSON_IDS.reduce(
   (total, id) => total + (QUESTION_BANK[id]?.length ?? 0),
   0,
 );
+export const TX3_TF_BANK_SIZE = TX3_LESSON_IDS.reduce(
+  (total, id) => total + (EXTRA_BANK[id]?.tf.length ?? 0),
+  0,
+);
+
+export type Tx3ExamQuestion =
+  | { kind: "trac-nghiem"; lessonId: string; question: Question }
+  | { kind: "dung-sai"; lessonId: string; question: TFQuestion };
 
 function tron<T>(items: T[]): T[] {
   const result = [...items];
@@ -28,12 +46,30 @@ function tron<T>(items: T[]): T[] {
   return result;
 }
 
-export function taoDeNgauNhienTx3(): Question[] {
-  return tron(TX3_LESSON_IDS.flatMap((id) => {
-    const bank = QUESTION_BANK[id] ?? [];
-    if (bank.length < 5) throw new Error(`Ngân hàng ${id} cần ít nhất 5 câu.`);
-    return tron(bank).slice(0, 5);
-  }));
+export function taoDeNgauNhienTx3(): Tx3ExamQuestion[] {
+  const selected = TX3_LESSON_IDS.flatMap((id) => {
+    const mcqBank = QUESTION_BANK[id] ?? [];
+    const tfBank = EXTRA_BANK[id]?.tf ?? [];
+    if (mcqBank.length < TX3_MCQ_PER_LESSON) {
+      throw new Error(`Ngân hàng trắc nghiệm ${id} cần ít nhất ${TX3_MCQ_PER_LESSON} câu.`);
+    }
+    if (tfBank.length < TX3_TF_PER_LESSON) {
+      throw new Error(`Ngân hàng đúng/sai ${id} cần ít nhất ${TX3_TF_PER_LESSON} câu.`);
+    }
+    return [
+      ...tron(mcqBank).slice(0, TX3_MCQ_PER_LESSON).map((question) => ({
+        kind: "trac-nghiem" as const,
+        lessonId: id,
+        question,
+      })),
+      ...tron(tfBank).slice(0, TX3_TF_PER_LESSON).map((question) => ({
+        kind: "dung-sai" as const,
+        lessonId: id,
+        question,
+      })),
+    ];
+  });
+  return tron(selected);
 }
 
 export const DE_KIEM_TRA_TX3: DeKiemTraThuongXuyen = {
@@ -42,7 +78,7 @@ export const DE_KIEM_TRA_TX3: DeKiemTraThuongXuyen = {
   subtitle: "Đánh giá thường xuyên (Phạm vi: Bài 17, 18, 19)",
   phamVi: "Bài 17 · Biến và lệnh gán · Bài 18 · Các lệnh vào ra đơn giản · Bài 19 · Câu lệnh điều kiện if",
   thoiGianPhut: 16,
-  soCau: 15,
+  soCau: TX3_TOTAL_QUESTIONS,
   thangDiem: 10,
   questions: [],
 };

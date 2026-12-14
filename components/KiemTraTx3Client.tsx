@@ -2,8 +2,18 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { DE_KIEM_TRA_TX3, taoDeNgauNhienTx3, TX3_BANK_SIZE } from "@/data/de-kiem-tra/thuong-xuyen-3";
-import type { Question } from "@/lib/types";
+import {
+  DE_KIEM_TRA_TX3,
+  taoDeNgauNhienTx3,
+  TX3_MCQ_BANK_SIZE,
+  TX3_TF_BANK_SIZE,
+  TX3_MCQ_COUNT,
+  TX3_TF_COUNT,
+  TX3_MCQ_POINTS,
+  TX3_TF_POINTS,
+  TX3_ASSESSMENT_ITEMS,
+} from "@/data/de-kiem-tra/thuong-xuyen-3";
+import type { Question, TFQuestion } from "@/lib/types";
 import { tronPhuongAn } from "@/lib/tron-phuong-an";
 import { soGiayTx2ConLai, theoDoiTabTx2 } from "@/lib/tx2-visibility";
 import { getHocSinh, saveHocSinh, hopLe, chuanHoa } from "@/lib/hocsinh";
@@ -13,31 +23,66 @@ import NopBai from "@/components/NopBai";
 
 const OPTION_LABELS = ["A", "B", "C", "D"];
 
-type CauDaTron = Question & {
-  shuffledOptions: string[];
-  correctIndex: number;
-  lessonTag: string;
-};
+type CauDaTron =
+  | {
+      kind: "trac-nghiem";
+      question: Question;
+      shuffledOptions: string[];
+      correctIndex: number;
+      lessonTag: string;
+    }
+  | {
+      kind: "dung-sai";
+      question: TFQuestion;
+      lessonTag: string;
+    };
 
-function getLessonTag(q: Question): string {
-  if (q.id.startsWith("b17-")) return "Bài 17 · Biến và lệnh gán";
-  if (q.id.startsWith("b18-")) return "Bài 18 · Lệnh vào ra";
-  if (q.id.startsWith("b19-")) return "Bài 19 · Câu lệnh điều kiện if";
+type CauTraLoi =
+  | { kind: "trac-nghiem"; selected: number | null }
+  | { kind: "dung-sai"; selected: (boolean | null)[] };
+
+const DIEM_DUNG_SAI = [0, 0.1, 0.25, 0.5, 1] as const;
+const LABELS_DUNG_SAI = ["a", "b", "c", "d"];
+
+function taoDapAnTrong(de: CauDaTron[]): CauTraLoi[] {
+  return de.map((cau) => cau.kind === "trac-nghiem"
+    ? { kind: "trac-nghiem", selected: null }
+    : { kind: "dung-sai", selected: new Array(cau.question.statements.length).fill(null) });
+}
+
+function laCauDaHoanThanh(cau: CauTraLoi): boolean {
+  return cau.kind === "trac-nghiem"
+    ? cau.selected !== null
+    : cau.selected.every((value) => value !== null);
+}
+
+function demYChuaTraLoi(de: CauDaTron[], dapAn: CauTraLoi[]): number {
+  return de.reduce((total, cau, index) => {
+    const answer = dapAn[index];
+    if (!answer) return total + (cau.kind === "dung-sai" ? cau.question.statements.length : 1);
+    if (answer.kind === "trac-nghiem") return total + (answer.selected === null ? 1 : 0);
+    return total + answer.selected.filter((value) => value === null).length;
+  }, 0);
+}
+
+function getLessonTag(lessonId: string): string {
+  if (lessonId === "bai-17") return "Bài 17 · Biến và lệnh gán";
+  if (lessonId === "bai-18") return "Bài 18 · Lệnh vào ra";
+  if (lessonId === "bai-19") return "Bài 19 · Câu lệnh điều kiện if";
   return "Tin học 10";
 }
 
 function tronDe(): CauDaTron[] {
-  // Bốc đều 5 câu từ mỗi bài; đảo thứ tự câu.
-  const rawQuestions: Question[] = taoDeNgauNhienTx3();
-
-  // Chỉ đảo phương án khi không phụ thuộc nhãn hoặc vị trí.
-  return rawQuestions.map((q) => {
-    return {
-      ...q,
-      ...tronPhuongAn(q),
-      lessonTag: getLessonTag(q),
-    };
-  });
+  return taoDeNgauNhienTx3().map((item) => item.kind === "trac-nghiem"
+    ? {
+        ...item,
+        ...tronPhuongAn(item.question),
+        lessonTag: getLessonTag(item.lessonId),
+      }
+    : {
+        ...item,
+        lessonTag: getLessonTag(item.lessonId),
+      });
 }
 
 function dinhDangGio(giay: number): string {
@@ -56,7 +101,7 @@ export default function KiemTraTx3Client() {
   const [lop, setLop] = useState("");
   const [de, setDe] = useState<CauDaTron[]>([]);
   const [cauHienTai, setCauHienTai] = useState(0);
-  const [dapAnDaChon, setDapAnDaChon] = useState<(number | null)[]>([]);
+  const [dapAnDaChon, setDapAnDaChon] = useState<CauTraLoi[]>([]);
   const [giayConLai, setGiayConLai] = useState(DE_KIEM_TRA_TX3.thoiGianPhut * 60);
   const [hoiXacNhanNop, setHoiXacNhanNop] = useState(false);
   const [thoiGianBatDau, setThoiGianBatDau] = useState<number>(0);
@@ -99,7 +144,7 @@ export default function KiemTraTx3Client() {
       const boDe = tronDe();
       deHienTaiRef.current = boDe;
       setDe(boDe);
-      setDapAnDaChon(new Array(boDe.length).fill(null));
+      setDapAnDaChon(taoDapAnTrong(boDe));
       setCauHienTai(0);
       setHoiXacNhanNop(false);
       setSoLanDoiDe((n) => n + 1);
@@ -139,7 +184,7 @@ export default function KiemTraTx3Client() {
     setSoLanDoiDe(0);
     setTabDangAn(false);
     setDe(boDe);
-    setDapAnDaChon(new Array(boDe.length).fill(null));
+    setDapAnDaChon(taoDapAnTrong(boDe));
     setCauHienTai(0);
     setGiayConLai(DE_KIEM_TRA_TX3.thoiGianPhut * 60);
     setThoiGianBatDau(batDauLuc);
@@ -149,23 +194,60 @@ export default function KiemTraTx3Client() {
 
   function chonDapAn(phuongAnIndex: number) {
     playClick();
-    setDapAnDaChon((prev) => {
-      const copy = [...prev];
-      copy[cauHienTai] = phuongAnIndex;
-      return copy;
-    });
+    setDapAnDaChon((prev) => prev.map((answer, index) =>
+      index === cauHienTai && answer.kind === "trac-nghiem"
+        ? { ...answer, selected: phuongAnIndex }
+        : answer,
+    ));
   }
 
-  const soCauChuaLam = useMemo(() => {
-    return dapAnDaChon.filter((a) => a === null).length;
-  }, [dapAnDaChon]);
+  function chonDungSai(statementIndex: number, value: boolean) {
+    playClick();
+    setDapAnDaChon((prev) => prev.map((answer, index) => {
+      if (index !== cauHienTai || answer.kind !== "dung-sai") return answer;
+      const selected = [...answer.selected];
+      selected[statementIndex] = value;
+      return { ...answer, selected };
+    }));
+  }
+
+  const soCauDaHoanThanh = useMemo(
+    () => dapAnDaChon.filter(laCauDaHoanThanh).length,
+    [dapAnDaChon],
+  );
+  const soCauChuaLam = de.length - soCauDaHoanThanh;
+  const soYChuaTraLoi = useMemo(
+    () => demYChuaTraLoi(de, dapAnDaChon),
+    [de, dapAnDaChon],
+  );
 
   const ketQua = useMemo(() => {
-    if (!de || de.length === 0) return { soCauDung: 0, diem: 0 };
-    const dung = de.filter((q, i) => dapAnDaChon[i] === q.correctIndex).length;
-    const d = (dung / de.length) * 10;
+    if (de.length === 0) {
+      return { soCauDung: 0, soTracNghiemDung: 0, soYDungSaiDung: 0, diemTracNghiem: 0, diemDungSai: 0, diem: 0 };
+    }
+    let soTracNghiemDung = 0;
+    let soYDungSaiDung = 0;
+    let diemDungSai = 0;
+    de.forEach((cau, index) => {
+      const answer = dapAnDaChon[index];
+      if (cau.kind === "trac-nghiem" && answer?.kind === "trac-nghiem") {
+        if (answer.selected === cau.correctIndex) soTracNghiemDung += 1;
+      } else if (cau.kind === "dung-sai" && answer?.kind === "dung-sai") {
+        const correctItems = cau.question.statements.reduce((count, statement, itemIndex) =>
+          count + (answer.selected[itemIndex] !== null && answer.selected[itemIndex] === statement.answer ? 1 : 0),
+        0);
+        soYDungSaiDung += correctItems;
+        diemDungSai += DIEM_DUNG_SAI[correctItems] ?? 0;
+      }
+    });
+    const diemTracNghiem = soTracNghiemDung * (TX3_MCQ_POINTS / TX3_MCQ_COUNT);
+    const d = diemTracNghiem + diemDungSai;
     return {
-      soCauDung: dung,
+      soCauDung: soTracNghiemDung + soYDungSaiDung,
+      soTracNghiemDung,
+      soYDungSaiDung,
+      diemTracNghiem,
+      diemDungSai,
       diem: Math.round(d * 100) / 100,
     };
   }, [de, dapAnDaChon]);
@@ -233,7 +315,7 @@ export default function KiemTraTx3Client() {
             <div className="rounded-2xl border border-ink/5 bg-cream p-3 text-center">
               <span className="font-mono text-xs text-ink-soft">Số lượng câu</span>
               <p className="mt-0.5 font-display text-xl font-bold text-ink">
-                15 <span className="text-xs font-normal text-ink-soft">câu</span>
+                {DE_KIEM_TRA_TX3.soCau} <span className="text-xs font-normal text-ink-soft">câu</span>
               </p>
             </div>
             <div className="rounded-2xl border border-ink/5 bg-cream p-3 text-center">
@@ -257,24 +339,24 @@ export default function KiemTraTx3Client() {
           </div>
 
           <div className="mt-6 rounded-2xl border border-ink/10 bg-slate-50/70 p-4">
-            <h3 className="font-display text-xs font-bold uppercase tracking-wider text-ink-soft">Phạm vi kiến thức (15 câu):</h3>
+            <h3 className="font-display text-xs font-bold uppercase tracking-wider text-ink-soft">Phạm vi kiến thức (12 trắc nghiệm + 3 đúng/sai):</h3>
             <ul className="mt-2.5 space-y-1.5 text-xs text-ink-soft">
               <li className="flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-grape" />
                 <span>
-                  <strong>Bài 17 (5 câu):</strong> Biến, lệnh gán, tên biến và phép toán Python
+                  <strong>Bài 17 (4 trắc nghiệm + 1 đúng/sai):</strong> Biến, lệnh gán, tên biến và phép toán Python
                 </span>
               </li>
               <li className="flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-bubble" />
                 <span>
-                  <strong>Bài 18 (5 câu):</strong> input(), print(), chuyển kiểu dữ liệu và tham số sep/end
+                  <strong>Bài 18 (4 trắc nghiệm + 1 đúng/sai):</strong> input(), print(), chuyển kiểu dữ liệu và tham số sep/end
                 </span>
               </li>
               <li className="flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-mint" />
                 <span>
-                  <strong>Bài 19 (5 câu):</strong> if/elif/else, phép so sánh, điều kiện logic và thụt lề
+                  <strong>Bài 19 (4 trắc nghiệm + 1 đúng/sai):</strong> if/elif/else, phép so sánh, điều kiện logic và thụt lề
                 </span>
               </li>
             </ul>
@@ -291,8 +373,8 @@ export default function KiemTraTx3Client() {
                   <h3 className="font-display text-sm font-bold text-ink">
                     Chế độ: Bốc đề ngẫu nhiên từ 3 bài
                   </h3>
-                  <p className="font-mono text-[11px] text-ink-soft">
-                    Mỗi bài: 5 câu hỏi ngẫu nhiên
+                    <p className="font-mono text-[11px] text-ink-soft">
+                    Mỗi bài: 4 trắc nghiệm + 1 đúng/sai
                   </p>
                 </div>
               </div>
@@ -302,17 +384,17 @@ export default function KiemTraTx3Client() {
             </div>
 
             <p className="mt-3 text-xs text-ink-soft leading-relaxed">
-              Mỗi lần bắt đầu, hệ thống bốc ngẫu nhiên <strong>5 câu từ mỗi bài (tổng 15 câu)</strong> trong ngân hàng câu hỏi. Thứ tự câu và phương án được đảo ngẫu nhiên; các câu có thể xuất hiện lại ở những lượt khác.
+              Mỗi lần bắt đầu, hệ thống bốc ngẫu nhiên <strong>4 câu trắc nghiệm và 1 câu đúng/sai từ mỗi bài</strong> (tổng 12 trắc nghiệm + 3 đúng/sai). Câu trắc nghiệm được chia đều 7 điểm; 3 câu đúng/sai tối đa 3 điểm theo số ý đúng. Đề và phương án được xáo trộn; câu hỏi có thể lặp lại ở lượt khác.
             </p>
 
             <div className="mt-3.5 grid grid-cols-2 gap-2 border-t border-ink/5 pt-3 sm:grid-cols-4 font-mono text-[11px]">
               <div className="rounded-xl bg-white/80 p-2 border border-ink/5 text-center">
                 <span className="text-grape font-bold">✓ Bốc ngẫu nhiên</span>
-                <p className="text-[10px] text-ink-soft">Kho {TX3_BANK_SIZE} câu</p>
+                <p className="text-[10px] text-ink-soft">{TX3_MCQ_BANK_SIZE} TN · {TX3_TF_BANK_SIZE} Đ/S</p>
               </div>
               <div className="rounded-xl bg-white/80 p-2 border border-ink/5 text-center">
                 <span className="text-grape font-bold">✓ Đảo câu hỏi</span>
-                <p className="text-[10px] text-ink-soft">15 câu hỏi</p>
+                <p className="text-[10px] text-ink-soft">{DE_KIEM_TRA_TX3.soCau} câu hỏi</p>
               </div>
               <div className="rounded-xl bg-white/80 p-2 border border-ink/5 text-center">
                 <span className="text-grape font-bold">✓ Đảo đáp án</span>
@@ -394,6 +476,7 @@ export default function KiemTraTx3Client() {
   // =========================================================================
   if (giaiDoan === "dang-lam" && de.length > 0) {
     const cau = de[cauHienTai];
+    const dapAnHienTai = dapAnDaChon[cauHienTai];
     const canhBaoThoiGian = giayConLai < 5 * 60;
     const hetGioSapDen = giayConLai < 60;
 
@@ -458,7 +541,7 @@ export default function KiemTraTx3Client() {
               <>Chuyển tab hoặc thu nhỏ trình duyệt sẽ đổi đề và xóa các câu trả lời. Thời gian không được cộng thêm.</>
             )}
           </div>
-          {/* HÀNG CÁC Ô ĐIỀU HƯỚNG 15 CÂU HỎI */}
+          {/* HÀNG CÁC Ô ĐIỀU HƯỚNG CÂU HỎI */}
           <div className="mb-6 rounded-2xl border border-ink/10 bg-white p-4 shadow-sm">
             <div className="mb-2 flex items-center justify-between text-xs">
               <span className="font-mono text-ink-soft">
@@ -469,14 +552,18 @@ export default function KiemTraTx3Client() {
               </span>
               {soCauChuaLam > 0 && (
                 <span className="font-mono text-sun-deep">
-                  Còn {soCauChuaLam} câu chưa chọn
+                  Còn {soYChuaTraLoi} câu/ý chưa trả lời
                 </span>
               )}
             </div>
 
             <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-15">
               {de.map((_, idx) => {
-                const daTraLoi = dapAnDaChon[idx] !== null;
+                const daTraLoi = dapAnDaChon[idx]?.kind === "trac-nghiem"
+                  ? dapAnDaChon[idx].selected !== null
+                  : dapAnDaChon[idx]?.kind === "dung-sai"
+                    ? dapAnDaChon[idx].selected.some((value) => value !== null)
+                    : false;
                 const dangChon = idx === cauHienTai;
                 return (
                   <button
@@ -511,49 +598,83 @@ export default function KiemTraTx3Client() {
               </span>
             </div>
 
-            <h2 className="mt-2.5 font-display text-[15px] font-bold text-ink leading-snug sm:mt-4 sm:text-xl">
-              {cau.q}
-            </h2>
-            {cau.code && cau.code !== "?" && (
-              <pre className="mt-3 overflow-x-auto rounded-xl bg-ink/95 p-3.5 font-mono text-sm leading-relaxed text-green-300">
-                {cau.code}
-              </pre>
+            {cau.kind === "trac-nghiem" ? (
+              <>
+                <h2 className="mt-2.5 font-display text-[15px] font-bold text-ink leading-snug sm:mt-4 sm:text-xl">
+                  {cau.question.q}
+                </h2>
+                {cau.question.code && cau.question.code !== "?" && (
+                  <pre className="mt-3 overflow-x-auto rounded-xl bg-ink/95 p-3.5 font-mono text-sm leading-relaxed text-green-300">
+                    {cau.question.code}
+                  </pre>
+                )}
+                <div className="mt-3 space-y-1.5 sm:mt-6 sm:space-y-3">
+                  {cau.shuffledOptions.map((opt, optIdx) => {
+                    const daChon = dapAnHienTai?.kind === "trac-nghiem" && dapAnHienTai.selected === optIdx;
+                    return (
+                      <button
+                        key={optIdx}
+                        onClick={() => chonDapAn(optIdx)}
+                        className={`flex w-full items-start gap-2 rounded-xl border-2 p-2 text-left transition sm:gap-3.5 sm:rounded-2xl sm:p-4 ${
+                          daChon ? "border-grape bg-grape/5 shadow-sm" : "border-ink/10 bg-white hover:border-ink/25 hover:bg-slate-50/50"
+                        }`}
+                      >
+                        <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md font-mono text-[11px] font-bold transition sm:h-8 sm:w-8 sm:rounded-xl sm:text-sm ${
+                          daChon ? "bg-grape text-white" : "border border-ink/15 bg-cream text-ink-soft"
+                        }`}>
+                          {OPTION_LABELS[optIdx]}
+                        </span>
+                        <span className={`min-w-0 flex-1 break-words text-sm leading-snug sm:pt-1 sm:text-base sm:leading-relaxed ${daChon ? "font-semibold text-ink" : "text-ink"}`}>
+                          {opt}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </>
+            ) : (
+              <>
+                <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-ink sm:mt-4 sm:text-base">
+                  {cau.question.context}
+                </p>
+                {cau.question.code && (
+                  <pre className="mt-3 overflow-x-auto rounded-xl bg-ink/95 p-3.5 font-mono text-sm leading-relaxed text-green-300">
+                    {cau.question.code}
+                  </pre>
+                )}
+                <p className="mt-4 rounded-xl bg-grape/5 p-3 text-xs font-semibold text-grape">
+                  Với mỗi ý, chọn Đúng hoặc Sai. Phần này tối đa 1 điểm; điểm từng câu theo số ý đúng.
+                </p>
+                <div className="mt-3 space-y-3 sm:mt-5">
+                  {cau.question.statements.map((statement, statementIndex) => {
+                    const selected = dapAnHienTai?.kind === "dung-sai" ? dapAnHienTai.selected[statementIndex] : null;
+                    return (
+                      <div key={statementIndex} className="rounded-2xl border border-ink/10 bg-white p-3 sm:p-4">
+                        <div className="flex items-start gap-2">
+                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-cream font-mono text-xs font-bold text-ink-soft">
+                            {LABELS_DUNG_SAI[statementIndex]}
+                          </span>
+                          <p className="flex-1 pt-1 text-sm leading-relaxed text-ink">{statement.text}</p>
+                        </div>
+                        <div className="mt-3 grid grid-cols-2 gap-2 pl-9">
+                          {[true, false].map((value) => (
+                            <button
+                              key={String(value)}
+                              type="button"
+                              aria-pressed={selected === value}
+                              onClick={() => chonDungSai(statementIndex, value)}
+                              className={`rounded-xl border px-3 py-2 text-sm font-bold transition ${selected === value ? "border-grape bg-grape/10 text-grape" : "border-ink/10 bg-slate-50 text-ink-soft hover:border-ink/25"}`}
+                            >
+                              {value ? "Đúng" : "Sai"}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </>
             )}
-
-            {/* DANH SÁCH 4 PHƯƠNG ÁN */}
-            <div className="mt-3 space-y-1.5 sm:mt-6 sm:space-y-3">
-              {cau.shuffledOptions.map((opt, optIdx) => {
-                const daChon = dapAnDaChon[cauHienTai] === optIdx;
-                return (
-                  <button
-                    key={optIdx}
-                    onClick={() => chonDapAn(optIdx)}
-                    className={`flex w-full items-start gap-2 rounded-xl border-2 p-2 text-left transition sm:gap-3.5 sm:rounded-2xl sm:p-4 ${
-                      daChon
-                        ? "border-grape bg-grape/5 shadow-sm"
-                        : "border-ink/10 bg-white hover:border-ink/25 hover:bg-slate-50/50"
-                    }`}
-                  >
-                    <span
-                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md font-mono text-[11px] font-bold transition sm:h-8 sm:w-8 sm:rounded-xl sm:text-sm ${
-                        daChon
-                          ? "bg-grape text-white"
-                          : "border border-ink/15 bg-cream text-ink-soft"
-                      }`}
-                    >
-                      {OPTION_LABELS[optIdx]}
-                    </span>
-                    <span
-                      className={`min-w-0 flex-1 break-words text-sm leading-snug sm:pt-1 sm:text-base sm:leading-relaxed ${
-                        daChon ? "font-semibold text-ink" : "text-ink"
-                      }`}
-                    >
-                      {opt}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
 
             {/* NÚT CHUYỂN CÂU */}
             <div className="mt-8 flex items-center justify-between border-t border-ink/5 pt-4">
@@ -605,14 +726,14 @@ export default function KiemTraTx3Client() {
                 <strong className="text-ink">{lop}</strong>
               </p>
 
-              {soCauChuaLam > 0 ? (
+              {soYChuaTraLoi > 0 ? (
                 <div className="mt-4 rounded-2xl border border-sun/30 bg-sun/10 p-3.5 text-center text-xs text-sun-deep">
-                  ⚠️ Em còn <strong>{soCauChuaLam}</strong> câu chưa chọn đáp án!
+                  ⚠️ Còn <strong>{soYChuaTraLoi}</strong> câu/ý chưa trả lời!
                   Em có chắc chắn muốn nộp bài bây giờ không?
                 </div>
               ) : (
                 <div className="mt-4 rounded-2xl border border-mint/30 bg-mint/10 p-3.5 text-center text-xs text-mint-deep">
-                  ✨ Em đã trả lời đầy đủ toàn bộ <strong>{de.length}/15</strong> câu hỏi!
+                  ✨ Em đã trả lời đầy đủ <strong>{de.length} câu</strong> và {TX3_ASSESSMENT_ITEMS} mục chấm điểm!
                 </div>
               )}
 
@@ -640,8 +761,7 @@ export default function KiemTraTx3Client() {
   // =========================================================================
   // GIAI ĐOẠN 3: ĐÃ NỘP BÀI — XEM KẾT QUẢ VÀ LƯU GOOGLE SHEET
   // =========================================================================
-  const { soCauDung, diem } = ketQua;
-  const tiLeDung = Math.round((soCauDung / (de.length || 15)) * 100);
+  const { soCauDung, soTracNghiemDung, soYDungSaiDung, diemTracNghiem, diemDungSai, diem } = ketQua;
 
   let xepLoai = "Cần cố gắng thêm";
   let xepLoaiMau = "text-tomato";
@@ -694,7 +814,7 @@ export default function KiemTraTx3Client() {
             {iconDanhGia}
           </div>
           <p className="mt-3 font-mono text-xs font-bold uppercase tracking-wider text-ink-soft">
-            KẾT QUẢ KIỂM TRA THƯỜNG XUYÊN 2
+            KẾT QUẢ KIỂM TRA THƯỜNG XUYÊN 3
           </p>
           <h2 className="mt-1 font-display text-2xl font-bold text-ink">
             {hoTen} — Lớp {lop}
@@ -711,8 +831,11 @@ export default function KiemTraTx3Client() {
             Xếp loại: {xepLoai}
           </p>
           <p className="mt-1 text-sm text-ink-soft">
-            Đúng <strong>{soCauDung}/{de.length}</strong> câu ({tiLeDung}%) · Thời gian làm:{" "}
+            Đúng <strong>{soCauDung}/{TX3_ASSESSMENT_ITEMS}</strong> câu/ý · Thời gian làm:{" "}
             <strong>{thoiGianHoanThanh}</strong>
+          </p>
+          <p className="mt-1 text-sm font-semibold text-ink">
+            Trắc nghiệm: {soTracNghiemDung}/{TX3_MCQ_COUNT} đúng · {lamTronDiem(diemTracNghiem)}/7 điểm · Đ/S: {soYDungSaiDung}/{TX3_TF_COUNT * 4} ý đúng · {lamTronDiem(diemDungSai)}/{TX3_TF_POINTS} điểm
           </p>
         </div>
 
@@ -724,91 +847,93 @@ export default function KiemTraTx3Client() {
           dang="Thường xuyên"
           diem={diem}
           soCauDung={soCauDung}
-          tongSoCau={de.length}
+          tongSoCau={TX3_ASSESSMENT_ITEMS}
           diemChu={`${lamTronDiem(diem)}/10 điểm`}
         />
 
         {/* CHI TIẾT ĐÁP ÁN VÀ GIẢI THÍCH TỪNG CÂU */}
         <div className="mt-10 border-t border-ink/10 pt-6">
           <h3 className="font-display text-lg font-bold text-ink">
-            Đối chiếu chi tiết 15 câu hỏi và giải thích:
+            Đối chiếu 12 câu trắc nghiệm và 3 câu đúng/sai:
           </h3>
           <p className="text-xs text-ink-soft">
-            Xem lại câu đúng/sai để củng cố kiến thức các bài 1, 2, 7, 8, 9
+            Mỗi câu trắc nghiệm chia đều 7 điểm; câu đúng/sai áp dụng thang điểm theo số ý đúng.
           </p>
 
           <div className="mt-5 space-y-5">
             {de.map((q, idx) => {
-              const luaChon = dapAnDaChon[idx];
-              const laDung = luaChon === q.correctIndex;
+              const answer = dapAnDaChon[idx];
+              const tfCorrectItems = q.kind === "dung-sai" && answer?.kind === "dung-sai"
+                ? q.question.statements.reduce((count, statement, itemIndex) =>
+                    count + (answer.selected[itemIndex] !== null && answer.selected[itemIndex] === statement.answer ? 1 : 0),
+                  0)
+                : 0;
+              const tfPoints = q.kind === "dung-sai" ? (DIEM_DUNG_SAI[tfCorrectItems] ?? 0) : 0;
+              const mcqCorrect = q.kind === "trac-nghiem" && answer?.kind === "trac-nghiem" && answer.selected === q.correctIndex;
+              const cardCorrect = q.kind === "trac-nghiem" ? mcqCorrect : tfCorrectItems === 4;
               return (
                 <div
                   key={idx}
                   className={`rounded-2xl border p-5 transition ${
-                    laDung
+                    cardCorrect
                       ? "border-mint/30 bg-mint/[0.03]"
-                      : "border-tomato/30 bg-tomato/[0.03]"
+                      : tfPoints > 0
+                        ? "border-sun/40 bg-sun/[0.04]"
+                        : "border-tomato/30 bg-tomato/[0.03]"
                   }`}
                 >
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-mono font-bold text-ink">
-                      Câu {idx + 1} · {q.lessonTag}
+                      Câu {idx + 1} · {q.kind === "trac-nghiem" ? "Trắc nghiệm" : "Đúng/Sai"} · {q.lessonTag}
                     </span>
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 font-mono text-xs font-bold ${
-                        laDung
-                          ? "bg-mint/15 text-mint-deep"
-                          : "bg-tomato/15 text-tomato-deep"
-                      }`}
-                    >
-                      {laDung ? "✓ Đúng" : "✗ Sai"}
+                    <span className={`rounded-full px-2.5 py-0.5 font-mono text-xs font-bold ${cardCorrect ? "bg-mint/15 text-mint-deep" : tfPoints > 0 ? "bg-sun/20 text-sun-deep" : "bg-tomato/15 text-tomato-deep"}`}>
+                      {q.kind === "trac-nghiem"
+                        ? (mcqCorrect ? "✓ Đúng · 7/12 điểm" : "✗ Sai · 0 điểm")
+                        : `${tfCorrectItems}/4 ý đúng · ${lamTronDiem(tfPoints)}/1 điểm`}
                     </span>
                   </div>
 
-                  <p className="mt-2 font-display text-sm font-semibold text-ink sm:text-base">
-                    {q.q}
-                  </p>
-
-                  <div className="mt-3 space-y-2">
-                    {q.shuffledOptions.map((opt, optIdx) => {
-                      const laDapAnDung = optIdx === q.correctIndex;
-                      const hocSinhChon = optIdx === luaChon;
-
-                      let kieuVien = "border-ink/10 bg-white";
-                      if (laDapAnDung) {
-                        kieuVien = "border-mint/50 bg-mint/10 text-mint-deep font-semibold";
-                      } else if (hocSinhChon && !laDapAnDung) {
-                        kieuVien = "border-tomato/50 bg-tomato/10 text-tomato-deep line-through";
-                      }
-
-                      return (
-                        <div
-                          key={optIdx}
-                          className={`flex items-start gap-2.5 rounded-xl border p-2.5 text-xs sm:text-sm ${kieuVien}`}
-                        >
-                          <span className="font-mono font-bold">
-                            {OPTION_LABELS[optIdx]}.
-                          </span>
-                          <span className="flex-1">{opt}</span>
-                          {laDapAnDung && (
-                            <span className="font-mono text-xs text-mint-deep">
-                              (Đáp án đúng)
-                            </span>
-                          )}
-                          {hocSinhChon && !laDapAnDung && (
-                            <span className="font-mono text-xs text-tomato">
-                              (Em chọn)
-                            </span>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-
-                  {q.explain && (
-                    <div className="mt-3 rounded-xl bg-ink/5 p-3 text-xs text-ink-soft leading-relaxed">
-                      💡 <strong>Giải thích:</strong> {q.explain}
-                    </div>
+                  {q.kind === "trac-nghiem" ? (
+                    <>
+                      <p className="mt-2 font-display text-sm font-semibold text-ink sm:text-base">{q.question.q}</p>
+                      {q.question.code && <pre className="mt-3 overflow-x-auto rounded-xl bg-ink/95 p-3 font-mono text-xs leading-relaxed text-green-300">{q.question.code}</pre>}
+                      <div className="mt-3 space-y-2">
+                        {q.shuffledOptions.map((opt, optIdx) => {
+                          const laDapAnDung = optIdx === q.correctIndex;
+                          const hocSinhChon = answer?.kind === "trac-nghiem" && answer.selected === optIdx;
+                          const kieuVien = laDapAnDung
+                            ? "border-mint/50 bg-mint/10 text-mint-deep font-semibold"
+                            : hocSinhChon ? "border-tomato/50 bg-tomato/10 text-tomato-deep line-through" : "border-ink/10 bg-white";
+                          return (
+                            <div key={optIdx} className={`flex items-start gap-2.5 rounded-xl border p-2.5 text-xs sm:text-sm ${kieuVien}`}>
+                              <span className="font-mono font-bold">{OPTION_LABELS[optIdx]}.</span>
+                              <span className="flex-1">{opt}</span>
+                              {laDapAnDung && <span className="font-mono text-xs">(Đáp án đúng)</span>}
+                              {hocSinhChon && !laDapAnDung && <span className="font-mono text-xs">(Em chọn)</span>}
+                            </div>
+                          );
+                        })}
+                      </div>
+                      <div className="mt-3 rounded-xl bg-ink/5 p-3 text-xs text-ink-soft leading-relaxed">💡 <strong>Giải thích:</strong> {q.question.explain}</div>
+                    </>
+                  ) : (
+                    <>
+                      <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-ink">{q.question.context}</p>
+                      {q.question.code && <pre className="mt-3 overflow-x-auto rounded-xl bg-ink/95 p-3 font-mono text-xs leading-relaxed text-green-300">{q.question.code}</pre>}
+                      <div className="mt-3 space-y-3">
+                        {q.question.statements.map((statement, itemIndex) => {
+                          const selected = answer?.kind === "dung-sai" ? answer.selected[itemIndex] : null;
+                          const correct = selected !== null && selected === statement.answer;
+                          return (
+                            <div key={itemIndex} className={`rounded-xl border p-3 text-sm ${correct ? "border-mint/30 bg-mint/5" : "border-tomato/20 bg-tomato/[0.03]"}`}>
+                              <p><strong className="mr-2 font-mono">{LABELS_DUNG_SAI[itemIndex]}.</strong>{statement.text}</p>
+                              <p className="mt-1 text-xs text-ink-soft">Em chọn: <strong>{selected === null ? "Chưa chọn" : selected ? "Đúng" : "Sai"}</strong> · Đáp án: <strong>{statement.answer ? "Đúng" : "Sai"}</strong></p>
+                              <p className="mt-1 text-xs leading-relaxed text-ink-soft">💡 {statement.explain}</p>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </>
                   )}
                 </div>
               );
