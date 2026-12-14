@@ -514,6 +514,11 @@ export default function KiemTraTx3Client() {
             <h2 className="mt-2.5 font-display text-[15px] font-bold text-ink leading-snug sm:mt-4 sm:text-xl">
               {cau.q}
             </h2>
+            {cau.code && cau.code !== "?" && (
+              <pre className="mt-3 overflow-x-auto rounded-xl bg-ink/95 p-3.5 font-mono text-sm leading-relaxed text-green-300">
+                {cau.code}
+              </pre>
+            )}
 
             {/* DANH SÁCH 4 PHƯƠNG ÁN */}
             <div className="mt-3 space-y-1.5 sm:mt-6 sm:space-y-3">
