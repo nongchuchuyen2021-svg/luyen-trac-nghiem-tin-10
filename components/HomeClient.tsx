@@ -132,11 +132,6 @@ export default function HomeClient({ counts }: { counts: Record<string, LessonCo
           </Link>
         </div>
 
-        <Link href="/kiem-tra/thuong-xuyen-3" className="mt-4 flex items-center justify-between gap-4 rounded-2xl border-2 border-mint/30 bg-white p-5 shadow-card transition hover:border-mint sm:p-6">
-          <div><p className="font-display text-lg font-bold text-ink">📝 Kiểm tra thường xuyên 3 — Bài 17, 18, 19</p><p className="mt-1 text-sm text-ink-soft">15 câu · 16 phút · Tự động chấm điểm và lưu kết quả vào Google Sheets</p></div>
-          <span className="shrink-0 rounded-full bg-mint-deep px-4 py-2 text-sm font-semibold text-white">Vào làm →</span>
-        </Link>
-
         {/* 2 BANNER TÍNH NĂNG ĐỘT PHÁ SO VỚI TIN 12 */}
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
           {/* BANNER 1: PHÒNG KIỂM TRA ĐỊNH KỲ */}
@@ -260,9 +255,22 @@ export default function HomeClient({ counts }: { counts: Record<string, LessonCo
           })}
         </div>
 
-        <footer className="mt-12 space-y-1 text-center font-mono text-xs text-ink-soft/50">
+        <footer className="mt-12 space-y-1.5 text-center font-mono text-xs text-ink-soft/55">
           <p>Tổ Tin học — Trường THPT Na Rì, tỉnh Thái Nguyên</p>
-          <p>SGK Kết nối tri thức với cuộc sống · Tiến độ lưu trên trình duyệt của bạn</p>
+          <p>
+            Học liệu tương tác tự biên soạn bám sát Chương trình GDPT 2018 · Phục vụ dạy học phi thương mại, không lưu trữ nguyên văn SGK.
+          </p>
+          <p>
+            Tiến độ lưu trên trình duyệt của bạn ·{" "}
+            <a
+              href="https://hanhtrangso.nxbgd.vn/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-ink/20 underline-offset-2 hover:text-grape-deep"
+            >
+              Xem SGK chính thức tại Hành Trang Số (NXBGD) ↗
+            </a>
+          </p>
         </footer>
       </div>
     </main>

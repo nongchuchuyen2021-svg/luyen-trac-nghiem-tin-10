@@ -5,8 +5,15 @@ out/
 *.tsbuildinfo
 .env*.local
 tai-lieu/sgk-pages/
+tai-lieu/render_sgk.py
+scripts/build_sgk_10_13.mjs
+public/sgk/
 data/sgk/
+Bai_*_Sach_dien_tu_*.html
 *.pdf
+Key API.txt
+mat-khau-giao-vien-tin-10.txt
+cookies.txt
 .claude/
 .vercel
 .midterm-data/

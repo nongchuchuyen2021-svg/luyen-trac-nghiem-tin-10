@@ -70,34 +70,6 @@ export default function LessonClient({
     }
   }, [mode, lessonId, games]);
 
-  if (mode === "sgk" && sgkUrl) {
-    return (
-      <div className="fixed inset-0 z-50 bg-[#05070b]">
-        <div className="fixed left-3 top-3 z-10 flex gap-2">
-          <button
-            onClick={() => setMode("menu")}
-            className="rounded-full border border-white/20 bg-black/70 px-3.5 py-1.5 font-mono text-xs text-white backdrop-blur transition hover:border-white/40 hover:bg-black/90"
-          >
-            ← Quay lại bài học
-          </button>
-          <a
-            href={sgkUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full border border-cyan-500/40 bg-cyan-600/80 px-3.5 py-1.5 font-mono text-xs text-white backdrop-blur transition hover:bg-cyan-500"
-          >
-            ↗ Mở toàn màn hình tab mới
-          </a>
-        </div>
-        <iframe
-          src={sgkUrl}
-          title={`SGK · ${lessonTitle}`}
-          className="h-full w-full border-0"
-        />
-      </div>
-    );
-  }
-
   if (mode === "slides" && slideUrl) {
     return (
       <div className="fixed inset-0 z-50 bg-[#0B131A]">
@@ -268,7 +240,7 @@ export default function LessonClient({
                       ? `${games.length} trò chơi · Sắp xếp các mốc phát triển theo đúng trục thời gian`
                       : hasS3
                         ? `${games.length} trò chơi · Thử thách phân biệt 3 mô hình dịch vụ`
-                        : `${games.length} trò chơi · Quẹt thẻ bài Arcade phân biệt đúng sai SGK`;
+                        : `${games.length} trò chơi · Quẹt thẻ bài Arcade phân biệt đúng sai kiến thức bài học`;
 
           return [
             {
@@ -281,23 +253,6 @@ export default function LessonClient({
             },
           ];
         })()
-      : []),
-    ...(sgkUrl
-      ? [
-          {
-            key: "sgk" as Mode,
-            emoji: "📘",
-            name: "SGK Điện tử",
-            desc:
-              lessonId === "bai-09"
-                ? "SGK điện tử tương tác · mục lục dính, giả lập Windows Defender & ghi nhớ cốt lõi"
-                : ["bai-10", "bai-11", "bai-12", "bai-13"].includes(lessonId)
-                  ? "Biên soạn theo SGK · minh hoạ, thực hành và tự kiểm tra"
-                  : "Sách điện tử — đọc nguyên văn SGK với mục lục và điều chỉnh cỡ chữ",
-            best: null,
-            enabled: true,
-          },
-        ]
       : []),
     {
       key: "mcq" as Mode,
@@ -411,6 +366,18 @@ export default function LessonClient({
                 </span>
               </button>
             ))}
+        </div>
+
+        <div className="mt-6 rounded-xl border border-ink/10 bg-white/70 px-4 py-3 text-center font-mono text-xs text-ink-soft/75">
+          <span>Cần đối chiếu sách giáo khoa bản gốc? </span>
+          <a
+            href="https://hanhtrangso.nxbgd.vn/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-grape-deep underline decoration-grape/40 underline-offset-2 hover:text-grape"
+          >
+            Mở Hành Trang Số (NXB Giáo dục VN) ↗
+          </a>
         </div>
       </div>
     </main>

@@ -1,0 +1,21 @@
+# Loại trừ toàn bộ file SGK, tài liệu nội bộ và file nhạy cảm khi deploy lên Vercel
+public/sgk
+public/sgk/**
+data/sgk
+data/sgk/**
+tai-lieu
+tai-lieu/**
+scripts/build_sgk_10_13.mjs
+Bai_*_Sach_dien_tu_*.html
+*.pdf
+Key API.txt
+mat-khau-giao-vien-tin-10.txt
+cookies.txt
+.next
+.next-*
+.codex-work
+.claude
+out
+outputs
+tmp
+sites

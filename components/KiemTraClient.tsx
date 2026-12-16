@@ -194,7 +194,7 @@ export default function KiemTraClient() {
               🎯 Phòng Kiểm Tra Tin Học 10
             </h1>
             <p className="mt-2 text-sm text-ink-soft">
-              Đề thi tự động trộn từ ngân hàng 34 bài SGK Kết nối tri thức. Bấm giờ thật, chấm điểm ngay, có giải thích chi tiết.
+              Đề thi tự động trộn từ ngân hàng 34 bài Tin học 10 bám sát Chương trình GDPT 2018. Bấm giờ thật, chấm điểm ngay, có giải thích chi tiết.
             </p>
           </header>
 
@@ -219,11 +219,6 @@ export default function KiemTraClient() {
                 Vào làm đề này ngay →
               </Link>
             </div>
-          </div>
-
-          <div className="mt-3 flex flex-col gap-3 rounded-2xl border-2 border-mint/30 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
-            <div><h3 className="font-display text-base font-bold text-ink">Kiểm tra thường xuyên 3 · Bài 17, 18, 19</h3><p className="mt-1 text-xs text-ink-soft">15 câu · 16 phút · Tự động chấm điểm và lưu Google Sheets</p></div>
-            <Link href="/kiem-tra/thuong-xuyen-3" className="shrink-0 rounded-xl bg-mint-deep px-4 py-2.5 text-center font-display text-xs font-bold text-white">Vào làm đề →</Link>
           </div>
 
           {/* Chọn Loại kiểm tra */}

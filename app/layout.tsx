@@ -23,7 +23,7 @@ const mono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: "Tin 10 THPT Na Rì",
   description:
-    "Web luyện tập trắc nghiệm và học lý thuyết Tin học 10 (Kết nối tri thức) của Trường THPT Na Rì, tỉnh Thái Nguyên — tự chấm, xem giải thích, theo dõi tiến độ theo từng bài.",
+    "Web luyện tập trắc nghiệm và học lý thuyết Tin học 10 bám sát Chương trình GDPT 2018 của Trường THPT Na Rì, tỉnh Thái Nguyên — học liệu tự biên soạn, tự chấm, xem giải thích, theo dõi tiến độ theo từng bài.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
