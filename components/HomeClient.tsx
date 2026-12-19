@@ -49,7 +49,7 @@ export default function HomeClient({ counts }: { counts: Record<string, LessonCo
           </p>
           <p className="mt-5 text-5xl">📚✨</p>
           <h1 className="mt-3 font-display text-3xl font-bold leading-tight text-ink sm:text-4xl">
-            Luyện trắc nghiệm{" "}
+            Ôn luyện{" "}
             <span className="bg-gradient-to-r from-grape to-bubble bg-clip-text text-transparent">
               Tin học 10
             </span>
