@@ -124,6 +124,42 @@ export default function HomeClient({ counts }: { counts: Record<string, LessonCo
           </Link>
         </div>
 
+        {/* BANNER NỔI BẬT: ĐỀ KIỂM TRA THƯỜNG XUYÊN 4 (BÀI 16, 17, 18) */}
+        <div className="mt-4">
+          <Link
+            href="/kiem-tra/thuong-xuyen-4"
+            className="group relative block overflow-hidden rounded-3xl border-2 border-mint/30 bg-gradient-to-r from-mint/10 via-emerald-50/80 to-teal-50/80 p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-mint-deep hover:shadow-card-hover"
+          >
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-start gap-4">
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-mint to-mint-deep text-3xl text-white shadow-md">
+                  📝
+                </span>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded-full bg-mint/15 px-3 py-0.5 font-mono text-[11px] font-bold text-mint-deep">
+                      ĐỀ THI MỚI · ĐÁNH GIÁ THƯỜNG XUYÊN 4
+                    </span>
+                    <span className="rounded-full bg-mint/15 px-2.5 py-0.5 font-mono text-[11px] font-bold text-mint-deep">
+                      📊 LƯU GOOGLE SHEET
+                    </span>
+                  </div>
+                  <h3 className="mt-2 font-display text-lg font-bold text-ink group-hover:text-mint-deep sm:text-xl">
+                    Đề Kiểm Tra Thường Xuyên 4 (Bài 16, 17, 18)
+                  </h3>
+                  <p className="mt-1 text-xs text-ink-soft leading-relaxed sm:text-sm">
+                    12 trắc nghiệm · 3 đúng/sai, bốc ngẫu nhiên từ Bài 16, 17, 18 · 16 phút · Bấm giờ tự động, chấm điểm và lưu kết quả vào Google Sheet của thầy cô.
+                  </p>
+                </div>
+              </div>
+              <div className="flex shrink-0 items-center gap-2 rounded-2xl bg-gradient-to-r from-mint to-mint-deep px-5 py-3 font-display text-sm font-bold text-white shadow-md transition group-hover:scale-105">
+                <span>Vào làm bài ngay</span>
+                <span className="font-mono text-base">→</span>
+              </div>
+            </div>
+          </Link>
+        </div>
+
         {/* 2 BANNER TÍNH NĂNG ĐỘT PHÁ SO VỚI TIN 12 */}
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
           {/* BANNER 1: PHÒNG KIỂM TRA ĐỊNH KỲ */}
