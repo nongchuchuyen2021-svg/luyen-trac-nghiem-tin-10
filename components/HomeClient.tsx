@@ -69,17 +69,9 @@ export default function HomeClient({ counts }: { counts: Record<string, LessonCo
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="font-display text-lg font-bold">Kiểm tra giữa học kì I</p>
-              <p className="mt-1 text-sm text-indigo-100">Lớp 10A1 · 10A3 · 10A4 · Hệ thống trực tuyến Cloudflare D1</p>
+              <p className="mt-1 text-sm text-indigo-100">Dành cho học sinh khối 10 ôn tập giữa kì</p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
-              <a
-                href={process.env.NEXT_PUBLIC_MIDTERM_TEACHER_URL || "https://tin10-nari-giua-ki-1.my-team-3380.chatgpt.site/giua-ki-1/giao-vien"}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full border border-indigo-400/50 bg-indigo-900/80 px-4 py-2 text-xs font-semibold text-indigo-100 transition-all hover:bg-indigo-800"
-              >
-                🔐 Bàn điều khiển Giáo viên →
-              </a>
               <a
                 href={process.env.NEXT_PUBLIC_MIDTERM_URL || "https://tin10-nari-giua-ki-1.my-team-3380.chatgpt.site/giua-ki-1"}
                 target="_blank"
