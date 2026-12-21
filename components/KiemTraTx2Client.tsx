@@ -228,7 +228,7 @@ export default function KiemTraTx2Client() {
               📝 ĐÁNH GIÁ THƯỜNG XUYÊN SỐ 2
             </span>
             <span className="font-mono text-xs font-medium text-ink-soft">
-              Năm học 2024 — 2025 · Tin học 10
+              Năm học 2026 — 2027 · Tin học 10
             </span>
           </div>
 
