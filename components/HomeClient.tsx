@@ -124,7 +124,7 @@ export default function HomeClient({ counts }: { counts: Record<string, LessonCo
           </Link>
         </div>
 
-        {/* BANNER NỔI BẬT: ĐỀ KIỂM TRA THƯỜNG XUYÊN 3 (BÀI 17, 18, 19) */}
+        {/* BANNER NỔI BẬT: ĐỀ KIỂM TRA THƯỜNG XUYÊN 3 (BÀI 16, 17, 18) */}
         <div className="mt-4">
           <Link
             href="/kiem-tra/thuong-xuyen-3"
@@ -145,10 +145,10 @@ export default function HomeClient({ counts }: { counts: Record<string, LessonCo
                     </span>
                   </div>
                   <h3 className="mt-2 font-display text-lg font-bold text-ink group-hover:text-rose-600 sm:text-xl">
-                    Đề Kiểm Tra Thường Xuyên 3 (Bài 17, 18, 19)
+                    Đề Kiểm Tra Thường Xuyên 3 (Bài 16, 17, 18)
                   </h3>
                   <p className="mt-1 text-xs text-ink-soft leading-relaxed sm:text-sm">
-                    12 trắc nghiệm · 3 đúng/sai, bốc ngẫu nhiên từ Bài 17, 18, 19 · 16 phút · Bấm giờ tự động, chấm điểm và lưu kết quả vào Google Sheet của thầy cô.
+                    12 trắc nghiệm · 3 đúng/sai, bốc ngẫu nhiên từ Bài 16, 17, 18 · 16 phút · Bấm giờ tự động, chấm điểm và lưu kết quả vào Google Sheet của thầy cô.
                   </p>
                 </div>
               </div>

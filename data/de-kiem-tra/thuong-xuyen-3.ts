@@ -14,7 +14,7 @@ export interface DeKiemTraThuongXuyen {
   questions: Question[];
 }
 
-export const TX3_LESSON_IDS = ["bai-17", "bai-18", "bai-19"] as const;
+export const TX3_LESSON_IDS = ["bai-16", "bai-17", "bai-18"] as const;
 export const TX3_MCQ_PER_LESSON = 4;
 export const TX3_TF_PER_LESSON = 1;
 export const TX3_MCQ_COUNT = TX3_LESSON_IDS.length * TX3_MCQ_PER_LESSON;
@@ -75,8 +75,8 @@ export function taoDeNgauNhienTx3(): Tx3ExamQuestion[] {
 export const DE_KIEM_TRA_TX3: DeKiemTraThuongXuyen = {
   id: "kiem-tra-tx3",
   title: "Đề Kiểm Tra Thường Xuyên 3 — Tin học 10",
-  subtitle: "Đánh giá thường xuyên (Phạm vi: Bài 17, 18, 19)",
-  phamVi: "Bài 17 · Biến và lệnh gán · Bài 18 · Các lệnh vào ra đơn giản · Bài 19 · Câu lệnh điều kiện if",
+  subtitle: "Đánh giá thường xuyên (Phạm vi: Bài 16, 17, 18)",
+  phamVi: "Bài 16 · Ngôn ngữ lập trình bậc cao và Python · Bài 17 · Biến và lệnh gán · Bài 18 · Các lệnh vào ra đơn giản",
   thoiGianPhut: 16,
   soCau: TX3_TOTAL_QUESTIONS,
   thangDiem: 10,

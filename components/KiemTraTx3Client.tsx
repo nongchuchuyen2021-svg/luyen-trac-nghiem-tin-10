@@ -66,9 +66,9 @@ function demYChuaTraLoi(de: CauDaTron[], dapAn: CauTraLoi[]): number {
 }
 
 function getLessonTag(lessonId: string): string {
+  if (lessonId === "bai-16") return "Bài 16 · Ngôn ngữ lập trình & Python";
   if (lessonId === "bai-17") return "Bài 17 · Biến và lệnh gán";
   if (lessonId === "bai-18") return "Bài 18 · Lệnh vào ra";
-  if (lessonId === "bai-19") return "Bài 19 · Câu lệnh điều kiện if";
   return "Tin học 10";
 }
 
@@ -344,19 +344,19 @@ export default function KiemTraTx3Client() {
               <li className="flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-grape" />
                 <span>
-                  <strong>Bài 17 (4 trắc nghiệm + 1 đúng/sai):</strong> Biến, lệnh gán, tên biến và phép toán Python
+                  <strong>Bài 16 (4 trắc nghiệm + 1 đúng/sai):</strong> Ngôn ngữ lập trình bậc cao, đặc điểm Python, hai chế độ làm việc
                 </span>
               </li>
               <li className="flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-bubble" />
                 <span>
-                  <strong>Bài 18 (4 trắc nghiệm + 1 đúng/sai):</strong> input(), print(), chuyển kiểu dữ liệu và tham số sep/end
+                  <strong>Bài 17 (4 trắc nghiệm + 1 đúng/sai):</strong> Biến, lệnh gán, tên biến và phép toán Python
                 </span>
               </li>
               <li className="flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-mint" />
                 <span>
-                  <strong>Bài 19 (4 trắc nghiệm + 1 đúng/sai):</strong> if/elif/else, phép so sánh, điều kiện logic và thụt lề
+                  <strong>Bài 18 (4 trắc nghiệm + 1 đúng/sai):</strong> input(), print(), chuyển kiểu dữ liệu và tham số sep/end
                 </span>
               </li>
             </ul>
